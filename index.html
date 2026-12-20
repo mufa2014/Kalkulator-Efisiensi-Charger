@@ -5,41 +5,42 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kalkulator Efisiensi Charger - MF. EV</title>
 <style>
-:root{--bg:#0d0d11;--card:#16161d;--card2:#1e1e28;--line:#2d2d3b;--txt:#f4f4f6;--mut:#9ca3af;--red:#e11d48;--maroon:#881337;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444}
+:root{--bg:#0e0e11;--card:#16161b;--card2:#1e1e26;--line:#2b2b36;--txt:#f4f4f6;--mut:#9ca3af;--red:#ef4444;--maroon:#b91c1c;--ok:#10b981;--teal:#14b8a6;--warn:#f59e0b;--bad:#ef4444}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding:12px;max-width:780px;margin:auto}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
-header h1{font-size:1.1rem;font-weight:700;letter-spacing:-.01em}
-header h1 span{color:var(--red)}
-header p{font-size:.78rem;color:var(--mut)}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
-.logo-wrap{width:46px;height:46px;border-radius:11px;border:1px solid #4c1d28;background:rgba(143,29,44,.12);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative}
+.logo-wrap{width:46px;height:46px;border-radius:11px;border:1px solid #4c1d24;background:rgba(185,28,28,.12);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .logo-wrap img{width:100%;height:100%;object-fit:contain;display:none}
 .logo-wrap img.loaded{display:block}
-.logo-fallback{font-size:.95rem;font-weight:800;letter-spacing:.03em;color:#fca5a5;line-height:1;user-select:none}
-.logo-fallback.hide{display:none}
-@media(max-width:480px){.logo-wrap{width:40px;height:40px;border-radius:9px}.logo-fallback{font-size:.82rem}}
+.logo-fb{font-size:.95rem;font-weight:800;letter-spacing:.03em;color:#fca5a5;user-select:none}
+.logo-fb.hide{display:none}
+header h1{font-size:1.08rem;font-weight:700;letter-spacing:-.01em}
+header h1 span{color:var(--red)}
+header p{font-size:.78rem;color:var(--mut)}
 .btn{cursor:pointer;border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:10px;padding:9px 13px;font-size:.86rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s;position:relative;z-index:2;pointer-events:auto}
-.btn:hover{border-color:var(--red);background:#251821}
+.btn:hover{border-color:var(--red);background:#25181b}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.btn-prim{width:100%;background:linear-gradient(135deg,var(--red),var(--maroon));border:none;color:#fff;padding:12px;font-size:.95rem;margin-top:8px}
-.btn-prim:hover{filter:brightness(1.08);border:none}
 .btn-sm{padding:6px 10px;font-size:.78rem;border-radius:8px}
 .btn-dng{border-color:#7f1d1d;color:#fca5a5;background:#2a1215}
 .btn-dng:hover{background:#7f1d1d;color:#fff}
 .spin svg{animation:sp .55s linear}
 @keyframes sp{to{transform:rotate(360deg)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
-.card h2{font-size:.92rem;font-weight:700;margin-bottom:10px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h2{font-size:.92rem;font-weight:700;margin-bottom:10px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:480px){.grid{grid-template-columns:1fr}}
-label{display:block;font-size:.78rem;color:var(--mut);margin-bottom:4px;font-weight:500}
-input{width:100%;background:#0f0f15;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:10px 12px;font-size:.95rem;outline:none}
-input:focus{border-color:var(--red);box-shadow:0 0 0 2px rgba(225,29,72,.2)}
-.pf-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.logo-wrap{width:40px;height:40px;border-radius:9px}.logo-fb{font-size:.82rem}}
+label{display:block;font-size:.77rem;color:var(--mut);margin-bottom:4px;font-weight:500}
+input{width:100%;background:#0f0f14;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:10px 12px;font-size:.94rem;outline:none}
+input:focus{border-color:var(--red);box-shadow:0 0 0 2px rgba(239,68,68,.2)}
+.pf-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{background:#121218;border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:5px 10px;font-size:.75rem;cursor:pointer;font-weight:600}
 .chip.active,.chip:hover{border-color:var(--red);color:#fff;background:var(--maroon)}
+.action-row{display:grid;grid-template-columns:1.25fr auto;gap:10px;margin-top:12px;align-items:stretch}
+.action-row input{height:44px;font-size:.88rem}
+#btnHitung{height:44px;padding:0 16px;background:linear-gradient(135deg,var(--red),var(--maroon));border:none;color:#fff;font-size:.9rem;font-weight:700;white-space:nowrap;z-index:10;pointer-events:auto}
+#btnHitung:hover{filter:brightness(1.08)}
 .err{color:#fca5a5;font-size:.8rem;margin-top:8px;min-height:1em}
 .res-top{display:grid;grid-template-columns:180px 1fr;gap:14px;align-items:center}
 @media(max-width:520px){.res-top{grid-template-columns:1fr;text-align:center}}
@@ -47,39 +48,48 @@ input:focus{border-color:var(--red);box-shadow:0 0 0 2px rgba(225,29,72,.2)}
 .gauge svg{width:100%;height:auto;display:block}
 .gauge .val{font-size:1.55rem;font-weight:800;margin-top:-26px}
 .badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.74rem;font-weight:700;margin-top:6px;background:var(--card2);color:var(--mut)}
-.badge.ok{background:rgba(16,185,129,.16);color:#6ee7b7}.badge.warn{background:rgba(245,158,11,.16);color:#fcd34d}.badge.bad{background:rgba(239,68,68,.16);color:#fca5a5}
-.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.badge.ok{background:rgba(16,185,129,.16);color:#6ee7b7}.badge.teal{background:rgba(20,184,166,.16);color:#5eead4}.badge.warn{background:rgba(245,158,11,.16);color:#fcd34d}.badge.bad{background:rgba(239,68,68,.16);color:#fca5a5}
+.res-name{font-size:.82rem;color:#fca5a5;font-weight:600;margin-bottom:8px;display:none}
+.res-name.show{display:block}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
 .kpi{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
-.kpi small{display:block;font-size:.72rem;color:var(--mut)}
-.kpi b{font-size:.98rem}
+.kpi small{display:block;font-size:.71rem;color:var(--mut)}
+.kpi b{font-size:.94rem}
 .mcb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
 @media(max-width:440px){.mcb-grid{grid-template-columns:repeat(2,1fr)}}
-.mcb{background:#121218;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:.76rem;display:flex;justify-content:space-between;align-items:center;gap:4px}
-.mcb.ok{border-color:#065f46}.mcb.warn{border-color:#92400e}.mcb.bad{border-color:#991b1b}
+.mcb{background:#121218;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:.75rem;display:flex;justify-content:space-between;align-items:center;gap:4px}
+.mcb.ok{border-color:#065f46}.mcb.bad{border-color:#991b1b}
 .mcb span{font-weight:700}
 .tbl-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.8rem;min-width:540px}
-th,td{padding:8px 7px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-th{color:var(--mut);font-size:.73rem;text-transform:uppercase;letter-spacing:.03em}
-.acts{display:flex;gap:6px}
+table{width:100%;border-collapse:collapse;font-size:.79rem;min-width:600px}
+th,td{padding:8px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--mut);font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.acts{display:flex;gap:6px;white-space:nowrap}
+.hcards{display:none;flex-direction:column;gap:9px}
+.hcard{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.8rem}
+.hcard-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;align-items:center}
+.hcard-meta{color:var(--mut);font-size:.75rem;margin-bottom:7px;line-height:1.45}
+@media(max-width:620px){.tbl-wrap table{display:none}.hcards{display:flex}}
 .empty{text-align:center;color:var(--mut);font-size:.84rem;padding:16px 8px}
 footer{text-align:center;padding:16px 8px 22px;color:var(--mut);font-size:.8rem;border-top:1px solid var(--line);margin-top:10px;line-height:1.6}
 footer b{color:var(--red)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:14px;z-index:50;opacity:0;pointer-events:none;transition:.15s}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.74);display:flex;align-items:center;justify-content:center;padding:14px;z-index:50;opacity:0;pointer-events:none;transition:.15s}
 .modal.open{opacity:1;pointer-events:auto}
-.mbox{background:var(--card);border:1px solid var(--line);border-radius:14px;width:100%;max-width:400px;padding:16px;max-height:92vh;overflow-y:auto;position:relative}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:14px;width:100%;max-width:400px;padding:16px;max-height:92vh;overflow-y:auto}
 .mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .mhead h3{font-size:.98rem}
 .mfoot{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
 .struk{background:#fff;color:#111;font-family:'Courier New',Courier,monospace;font-size:11px;line-height:1.45;padding:14px 12px;border-radius:6px;width:100%;max-width:296px;margin:auto}
 .struk .ctr{text-align:center}
 .struk .sep{border-top:1px dashed #333;margin:7px 0}
-.struk .sr{display:grid;grid-template-columns:92px 10px 1fr;gap:2px}
-#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:#22222c;color:#fff;border:1px solid var(--red);padding:8px 14px;border-radius:99px;font-size:.82rem;opacity:0;pointer-events:none;transition:.2s;z-index:80}
+.struk .sr{display:grid;grid-template-columns:88px 10px 1fr;gap:2px;align-items:start}
+.struk .sr b{word-break:break-word;overflow-wrap:anywhere}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:#22222b;color:#fff;border:1px solid var(--red);padding:8px 14px;border-radius:99px;font-size:.82rem;opacity:0;pointer-events:none;transition:.2s;z-index:80}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media print{
   body>*{display:none!important}
-  #mStruk{display:block!important;position:static!important;background:#fff!important;opacity:1!important;padding:0!important}
+  #mStruk{display:block!important;position:static!important;background:#fff!important;opacity:1!important;padding:0!important;pointer-events:auto!important}
   #mStruk .mbox{border:none!important;padding:0!important;max-width:58mm!important;background:#fff!important;box-shadow:none!important}
   #mStruk .mhead,#mStruk .mfoot{display:none!important}
   .struk{max-width:58mm!important;padding:2mm!important;font-size:10px!important}
@@ -90,8 +100,8 @@ footer b{color:var(--red)}
 <header>
   <div class="brand">
     <div class="logo-wrap">
-      <img id="brandLogo" src="logo-mfev.png" alt="Logo MF. EV" />
-      <span id="brandFallback" class="logo-fallback" aria-hidden="true">MF</span>
+      <img id="logoImg" src="logo-mfev.png" alt="MF EV">
+      <span id="logoFb" class="logo-fb" aria-hidden="true">MF</span>
     </div>
     <div>
       <h1>Kalkulator Efisiensi <span>Charger</span></h1>
@@ -107,26 +117,30 @@ footer b{color:var(--red)}
 <section class="card">
   <h2>Parameter Pengukuran</h2>
   <div class="grid">
-    <div><label for="vIn">Tegangan Input Tampil (V AC)</label><input id="vIn" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 220"></div>
-    <div><label for="iIn">Arus Input Tampil (A AC)</label><input id="iIn" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 8,5"></div>
-    <div><label for="vOut">Tegangan Set Charger (V DC)</label><input id="vOut" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 84"></div>
-    <div><label for="iOut">Arus Set Charger (A DC)</label><input id="iOut" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 15"></div>
+    <div><label for="vIn">Tegangan Input Tampil (V)</label><input id="vIn" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 220"></div>
+    <div><label for="iIn">Arus Input Tampil (A)</label><input id="iIn" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 8,5"></div>
+    <div><label for="vOut">Tegangan Set Charger (V)</label><input id="vOut" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 84"></div>
+    <div><label for="iOut">Arus Set Charger (A)</label><input id="iOut" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 15"></div>
   </div>
   <div style="margin-top:10px">
-    <label for="pf">Faktor Daya / PF (0,10 – 1,00)</label>
+    <label for="pf">Koreksi Faktor Daya / PF (0,10 – 1,00)</label>
     <input id="pf" type="text" inputmode="decimal" autocomplete="off" value="1.00" placeholder="1.00">
     <div class="pf-row" id="pfChips"></div>
   </div>
+  <div class="action-row">
+    <input type="text" id="namaCharger" autocomplete="off" maxlength="40" aria-label="Nama Charger" placeholder="Nama charger (mis. Huawei 30A)">
+    <button type="button" class="btn" id="btnHitung">Hitung Efisiensi</button>
+  </div>
   <div class="err" id="errMsg"></div>
-  <button type="button" class="btn btn-prim" id="btnCalc">Hitung Efisiensi</button>
 </section>
 
 <section class="card" id="resCard">
-  <h2>Hasil Perhitungan <button type="button" class="btn btn-sm" id="btnCopy">Salin</button></h2>
+  <h2>Hasil Perhitungan <button type="button" class="btn btn-sm" id="btnCopy">Salin Hasil</button></h2>
+  <div class="res-name" id="resName"></div>
   <div class="res-top">
     <div class="gauge">
       <svg viewBox="0 0 180 102">
-        <path d="M18 90 A72 72 0 0 1 162 90" fill="none" stroke="#262634" stroke-width="14" stroke-linecap="round"/>
+        <path d="M18 90 A72 72 0 0 1 162 90" fill="none" stroke="#262632" stroke-width="14" stroke-linecap="round"/>
         <path id="gArc" d="M18 90 A72 72 0 0 1 162 90" fill="none" stroke="var(--red)" stroke-width="14" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2"/>
       </svg>
       <div class="val" id="gVal">—</div>
@@ -136,7 +150,9 @@ footer b{color:var(--red)}
       <div class="kpi"><small>Daya Semu (S in)</small><b id="kSin">—</b></div>
       <div class="kpi"><small>Daya Aktif (P in)</small><b id="kPin">—</b></div>
       <div class="kpi"><small>Daya Output (P out)</small><b id="kPout">—</b></div>
-      <div class="kpi"><small>Rugi Daya (P loss)</small><b id="kLoss">—</b></div>
+      <div class="kpi"><small>Rugi Daya (Loss)</small><b id="kLoss">—</b></div>
+      <div class="kpi"><small>Faktor Daya (PF)</small><b id="kPf">—</b></div>
+      <div class="kpi"><small>MCB Minimal</small><b id="kMcb">—</b></div>
     </div>
   </div>
   <div class="mcb-grid" id="mcbGrid"></div>
@@ -145,6 +161,7 @@ footer b{color:var(--red)}
 <section class="card">
   <h2>Riwayat Perbandingan <button type="button" class="btn btn-sm btn-dng" id="btnDelAll">Hapus Semua</button></h2>
   <div class="tbl-wrap" id="histWrap"></div>
+  <div class="hcards" id="histCards"></div>
 </section>
 
 <footer>
@@ -181,21 +198,21 @@ footer b{color:var(--red)}
 <script>
 const KEY='mfev_eff_hist_v1',PFS=[1,0.95,0.9,0.85,0.8,0.7,0.6],MCBS=[[2,450],[4,900],[6,1300],[10,2200],[16,3500],[20,4400]],ARC=226.2;
 const $=id=>document.getElementById(id),fmt=(n,d=2)=>Number(n).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
-const parseNum=s=>{const v=parseFloat(String(s||'').trim().replace(/\s+/g,'').replace(',','.'));return Number.isFinite(v)?v:NaN};
+const parseAngka=s=>{const v=parseFloat(String(s||'').trim().replace(/\s+/g,'').replace(',','.'));return Number.isFinite(v)?v:NaN};
+const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let memHist=[],lastRes=null,strukRec=null,pendingDel=null;
 
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2300)}
 function loadHist(){try{const r=JSON.parse(localStorage.getItem(KEY)||'[]');memHist=Array.isArray(r)?r:[]}catch{}}
 function saveHist(){try{localStorage.setItem(KEY,JSON.stringify(memHist))}catch{}}
-function clearInputs(){['vIn','iIn','vOut','iOut'].forEach(id=>$(id).value='');$('pf').value='1.00';syncPfChips(1);$('errMsg').textContent=''}
+function clearInputs(){['vIn','iIn','vOut','iOut','namaCharger'].forEach(id=>$(id).value='');$('pf').value='1.00';syncPfChips(1);$('errMsg').textContent=''}
 function openM(id){$(id).classList.add('open');$(id).setAttribute('aria-hidden','false')}
 function closeM(id){$(id).classList.remove('open');$(id).setAttribute('aria-hidden','true')}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function syncPfChips(val){document.querySelectorAll('#pfChips .chip').forEach(b=>b.classList.toggle('active',Math.abs(parseFloat(b.dataset.pf)-val)<0.001))}
-function statusOf(eta){
-  if(eta>100)return{txt:'Cek Input (>100%)',cls:'bad',col:'#ef4444'};
+function syncPfChips(v){document.querySelectorAll('#pfChips .chip').forEach(b=>b.classList.toggle('active',Math.abs(parseFloat(b.dataset.pf)-v)<0.001))}
+function getStatus(eta){
+  if(eta>100)return{txt:'Cek Input',cls:'bad',col:'#ef4444'};
   if(eta>=92)return{txt:'Sangat Efisien',cls:'ok',col:'#10b981'};
-  if(eta>=85)return{txt:'Efisien',cls:'ok',col:'#22c55e'};
+  if(eta>=85)return{txt:'Efisien',cls:'teal',col:'#14b8a6'};
   if(eta>=75)return{txt:'Cukup',cls:'warn',col:'#f59e0b'};
   return{txt:'Kurang Efisien',cls:'bad',col:'#ef4444'};
 }
@@ -208,104 +225,132 @@ function getMcbMinimal(iIn){
   if(iIn<=20)return'20A (4.400 VA)';
   if(iIn<=25)return'25A (5.500 VA)';
   if(iIn<=35)return'35A (7.700 VA)';
-  if(iIn<=50)return'50A (11.000 VA)';
-  return'> 50A';
+  return'>35A';
 }
-function mcbStatus(iIn,amp){const pct=iIn/amp*100;return pct>100?{txt:'TRIP',cls:'bad'}:pct>=80?{txt:'MEPET',cls:'warn'}:{txt:'AMAN',cls:'ok'}}
 function renderMcb(iIn){
   $('mcbGrid').innerHTML=MCBS.map(([a,va])=>{
-    if(iIn==null)return`<div class="mcb"><div><b>${a}A</b> (${va}VA)</div><span>—</span></div>`;
-    const st=mcbStatus(iIn,a);return`<div class="mcb ${st.cls}"><div><b>${a}A</b> (${va}VA)</div><span>${st.txt}</span></div>`;
+    const vTxt=va.toLocaleString('id-ID');
+    if(iIn==null)return`<div class="mcb"><div><b>${a}A</b> (${vTxt} VA)</div><span>—</span></div>`;
+    const trip=iIn>a;
+    return`<div class="mcb ${trip?'bad':'ok'}"><div><b>${a}A</b> (${vTxt} VA)</div><span>${trip?'Trip':'Aman'}</span></div>`;
   }).join('');
 }
 function resetView(){
   $('gArc').style.strokeDashoffset=ARC;$('gArc').style.stroke='var(--red)';
   $('gVal').textContent='—';$('gStatus').className='badge';$('gStatus').textContent='Belum dihitung';
-  ['kSin','kPin','kPout','kLoss'].forEach(id=>$(id).textContent='—');
+  $('resName').textContent='';$('resName').classList.remove('show');
+  ['kSin','kPin','kPout','kLoss','kPf','kMcb'].forEach(id=>$(id).textContent='—');
   renderMcb(null);lastRes=null;
 }
 function renderRes(r){
   lastRes=r;
-  const st=statusOf(r.eta),clamped=Math.max(0,Math.min(100,r.eta));
-  $('gArc').style.strokeDashoffset=(ARC*(1-clamped/100)).toFixed(2);$('gArc').style.stroke=st.col;
+  const st=getStatus(r.eta),cl=Math.max(0,Math.min(100,r.eta));
+  $('gArc').style.strokeDashoffset=(ARC*(1-cl/100)).toFixed(2);$('gArc').style.stroke=st.col;
   $('gVal').textContent=fmt(r.eta,1)+'%';$('gStatus').className='badge '+st.cls;$('gStatus').textContent=st.txt;
+  if(r.nama){$('resName').textContent='Charger: '+r.nama;$('resName').classList.add('show')}
+  else{$('resName').textContent='';$('resName').classList.remove('show')}
   $('kSin').textContent=fmt(r.sIn)+' VA';$('kPin').textContent=fmt(r.pIn)+' W';
   $('kPout').textContent=fmt(r.pOut)+' W';$('kLoss').textContent=fmt(r.loss)+' W';
+  $('kPf').textContent=fmt(r.pf);$('kMcb').textContent=getMcbMinimal(r.iIn);
   renderMcb(r.iIn);
 }
-function calc(){
-  const vIn=parseNum($('vIn').value),iIn=parseNum($('iIn').value),vOut=parseNum($('vOut').value),iOut=parseNum($('iOut').value),pf=parseNum($('pf').value);
-  if([vIn,iIn,vOut,iOut].some(n=>isNaN(n)||n<=0)){$('errMsg').textContent='Semua 4 parameter utama wajib diisi angka lebih dari 0.';return}
+function hitung(){
+  const vIn=parseAngka($('vIn').value),iIn=parseAngka($('iIn').value),vOut=parseAngka($('vOut').value),iOut=parseAngka($('iOut').value),pf=parseAngka($('pf').value);
+  const nama=$('namaCharger').value.trim();
+  if([vIn,iIn,vOut,iOut].some(n=>isNaN(n)||n<=0)){$('errMsg').textContent='Isi 4 parameter tegangan & arus dengan angka lebih dari 0.';return}
   if(isNaN(pf)||pf<0.1||pf>1){$('errMsg').textContent='Nilai PF harus di antara 0,10 hingga 1,00.';return}
   $('errMsg').textContent='';
   const sIn=vIn*iIn,pIn=sIn*pf,pOut=vOut*iOut,loss=pIn-pOut,eta=(pOut/pIn)*100;
-  const rec={id:Date.now(),ts:new Date().toLocaleString('id-ID'),vIn,iIn,vOut,iOut,pf,sIn,pIn,pOut,loss,eta};
+  const rec={id:Date.now(),ts:new Date().toLocaleString('id-ID'),nama,vIn,iIn,vOut,iOut,pf,sIn,pIn,pOut,loss,eta};
   renderRes(rec);memHist.unshift(rec);if(memHist.length>50)memHist.length=50;saveHist();renderHist();
   $('resCard').scrollIntoView({behavior:'smooth',block:'nearest'});toast('Perhitungan selesai & disimpan');
 }
 function renderHist(){
   $('btnDelAll').disabled=!memHist.length;
-  if(!memHist.length){$('histWrap').innerHTML='<div class="empty">Belum ada riwayat perbandingan.</div>';return}
-  $('histWrap').innerHTML=`<table><thead><tr><th>Waktu</th><th>Input AC</th><th>Set DC</th><th>PF</th><th>P in / P out</th><th>Efisiensi</th><th>Aksi</th></tr></thead><tbody>`+
-  memHist.map((r,i)=>`<tr><td>${esc(r.ts)}</td><td>${fmt(r.vIn,1)}V / ${fmt(r.iIn)}A</td><td>${fmt(r.vOut,1)}V / ${fmt(r.iOut)}A</td><td>${fmt(r.pf)}</td><td>${fmt(r.pIn,0)}W / ${fmt(r.pOut,0)}W</td><td><b>${fmt(r.eta,1)}%</b></td><td class="acts"><button type="button" class="btn btn-sm" data-show="${i}">Tampilkan Hasil</button><button type="button" class="btn btn-sm btn-dng" data-del="${i}">Hapus</button></td></tr>`).join('')+`</tbody></table>`;
+  if(!memHist.length){
+    $('histWrap').innerHTML='<div class="empty">Belum ada riwayat perbandingan.</div>';
+    $('histCards').innerHTML='<div class="empty">Belum ada riwayat perbandingan.</div>';
+    return;
+  }
+  $('histWrap').innerHTML=`<table><thead><tr><th>Waktu</th><th>Charger</th><th>Input AC</th><th>Set DC</th><th>PF</th><th>Efisiensi</th><th>Aksi</th></tr></thead><tbody>`+
+    memHist.map((r,i)=>`<tr><td>${escapeHtml(r.ts)}</td><td>${escapeHtml(r.nama||'-')}</td><td>${fmt(r.vIn,1)}V / ${fmt(r.iIn)}A</td><td>${fmt(r.vOut,1)}V / ${fmt(r.iOut)}A</td><td>${fmt(r.pf)}</td><td><b>${fmt(r.eta,1)}%</b></td><td class="acts"><button type="button" class="btn btn-sm" data-show="${i}">Tampilkan Hasil</button><button type="button" class="btn btn-sm btn-dng" data-del="${i}">Hapus</button></td></tr>`).join('')+`</tbody></table>`;
+  $('histCards').innerHTML=memHist.map((r,i)=>`<div class="hcard"><div class="hcard-top"><b>${escapeHtml(r.nama||'-')}</b><b>${fmt(r.eta,1)}%</b></div><div class="hcard-meta">${escapeHtml(r.ts)}<br>AC: ${fmt(r.vIn,1)}V / ${fmt(r.iIn)}A &bull; DC: ${fmt(r.vOut,1)}V / ${fmt(r.iOut)}A &bull; PF ${fmt(r.pf)}</div><div class="acts"><button type="button" class="btn btn-sm" data-show="${i}">Tampilkan Hasil</button><button type="button" class="btn btn-sm btn-dng" data-del="${i}">Hapus</button></div></div>`).join('');
 }
 function receiptLines(r){
-  return[['Tanggal',r.ts],['Teg. Input',fmt(r.vIn)+' V'],['Arus Input',fmt(r.iIn)+' A'],['Teg. Set',fmt(r.vOut)+' V'],['Arus Set',fmt(r.iOut)+' A'],['Faktor Daya',fmt(r.pf)],['Daya Semu',fmt(r.sIn)+' VA'],['Daya Aktif',fmt(r.pIn)+' W'],['Daya Output',fmt(r.pOut)+' W'],['Rugi Daya',fmt(r.loss)+' W'],['Efisiensi',fmt(r.eta)+'%'],['Status',statusOf(r.eta).txt],['MCB Minimal',getMcbMinimal(r.iIn)]];
+  return[['Tanggal',r.ts],['Charger',r.nama||'-'],['Teg. Input',fmt(r.vIn)+' V'],['Arus Input',fmt(r.iIn)+' A'],['Teg. Set',fmt(r.vOut)+' V'],['Arus Set',fmt(r.iOut)+' A'],['Faktor Daya',fmt(r.pf)],['Daya Semu',fmt(r.sIn)+' VA'],['Daya Aktif',fmt(r.pIn)+' W'],['Daya Output',fmt(r.pOut)+' W'],['Rugi Daya',fmt(r.loss)+' W'],['Efisiensi',fmt(r.eta)+'%'],['Status',getStatus(r.eta).txt],['MCB Minimal',getMcbMinimal(r.iIn)]];
 }
 function showStruk(r){
   strukRec=r;
-  const rows=receiptLines(r).map(([k,v])=>`<div class="sr"><span>${esc(k)}</span><span>:</span><b>${esc(v)}</b></div>`).join('');
+  const rows=receiptLines(r).map(([k,v])=>`<div class="sr"><span>${escapeHtml(k)}</span><span>:</span><b>${escapeHtml(v)}</b></div>`).join('');
   $('strukBox').innerHTML=`<div class="ctr"><b>MF. EV</b><br>Bengkel Sepeda &amp; Motor Listrik<br>Wilayah Pangkalpinang</div><div class="sep"></div><div class="ctr"><b>STRUK UJI EFISIENSI CHARGER</b></div><div class="sep"></div>${rows}<div class="sep"></div><div class="ctr">Terima kasih - MF. EV</div>`;
   openM('mStruk');
 }
+function wrapText(ctx,text,maxW){
+  const words=String(text).split(/\s+/),lines=[];let cur='';
+  words.forEach(w=>{const test=cur?cur+' '+w:w;if(ctx.measureText(test).width>maxW&&cur){lines.push(cur);cur=w}else cur=test});
+  if(cur)lines.push(cur);return lines.length?lines:['-'];
+}
 function buildCanvasBlob(r){
   return new Promise(res=>{
-    const W=580,pad=34,lh=34,lines=receiptLines(r),H=260+lines.length*lh+60;
-    const c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');
-    ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.fillStyle='#111';ctx.textAlign='center';
-    let y=52;ctx.font='bold 28px "Courier New",monospace';ctx.fillText('MF. EV',W/2,y);y+=28;
-    ctx.font='18px "Courier New",monospace';ctx.fillText('Bengkel Sepeda & Motor Listrik',W/2,y);y+=24;
-    ctx.fillText('Wilayah Pangkalpinang',W/2,y);y+=24;
-    const dash=()=>{ctx.setLineDash([8,6]);ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-pad,y);ctx.strokeStyle='#333';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);y+=30};
-    dash();ctx.font='bold 20px "Courier New",monospace';ctx.fillText('STRUK UJI EFISIENSI CHARGER',W/2,y);y+=16;dash();
-    ctx.textAlign='left';ctx.font='19px "Courier New",monospace';
-    lines.forEach(([k,v])=>{ctx.fillText(k,pad,y);ctx.fillText(':',210,y);ctx.font='bold 19px "Courier New",monospace';ctx.fillText(v,232,y);ctx.font='19px "Courier New",monospace';y+=lh});
-    y-=6;dash();ctx.textAlign='center';ctx.font='18px "Courier New",monospace';ctx.fillText('Terima kasih - MF. EV',W/2,y);
+    const W=720,pad=40,colonX=246,valX=274,maxValW=W-pad-valX,lh=36,rows=receiptLines(r);
+    const tmp=document.createElement('canvas').getContext('2d');tmp.font='bold 22px "Courier New",monospace';
+    const wrapped=rows.map(([k,v])=>[k,wrapText(tmp,v,maxValW)]);
+    const totalLines=wrapped.reduce((s,[,ls])=>s+ls.length,0);
+    const c=document.createElement('canvas');c.width=W;c.height=310+totalLines*lh+80;
+    const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,W,c.height);ctx.fillStyle='#111';ctx.textAlign='center';
+    let y=62;ctx.font='bold 34px "Courier New",monospace';ctx.fillText('MF. EV',W/2,y);y+=32;
+    ctx.font='21px "Courier New",monospace';ctx.fillText('Bengkel Sepeda & Motor Listrik',W/2,y);y+=28;
+    ctx.fillText('Wilayah Pangkalpinang',W/2,y);y+=28;
+    const dash=()=>{ctx.setLineDash([10,7]);ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-pad,y);ctx.strokeStyle='#333';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);y+=36};
+    dash();ctx.font='bold 24px "Courier New",monospace';ctx.fillText('STRUK UJI EFISIENSI CHARGER',W/2,y);y+=20;dash();
+    ctx.textAlign='left';
+    wrapped.forEach(([k,ls])=>{
+      ctx.font='22px "Courier New",monospace';ctx.fillText(k,pad,y);ctx.fillText(':',colonX,y);
+      ctx.font='bold 22px "Courier New",monospace';
+      ls.forEach((line,idx)=>{ctx.fillText(line,valX,y);if(idx<ls.length-1)y+=lh});
+      y+=lh;
+    });
+    y-=6;dash();ctx.textAlign='center';ctx.font='21px "Courier New",monospace';ctx.fillText('Terima kasih - MF. EV',W/2,y);
     c.toBlob(b=>res(b),'image/png');
   });
 }
 function dlBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-function textSummary(r){return`Hasil Uji Efisiensi Charger - MF. EV\n`+receiptLines(r).map(([k,v])=>`${k.padEnd(12,' ')}: ${v}`).join('\n')+`\n\nBengkel Sepeda & Motor Listrik Wilayah Pangkalpinang`}
+function textSummary(r){
+  const lines=receiptLines(r).filter(([k])=>k!=='Charger'||r.nama).map(([k,v])=>`${k.padEnd(12,' ')}: ${v}`).join('\n');
+  return`Hasil Uji Efisiensi Charger - MF. EV\n${lines}\n\nBengkel Sepeda & Motor Listrik Wilayah Pangkalpinang`;
+}
 async function copyText(txt){
-  try{await navigator.clipboard.writeText(txt);toast('Teks berhasil disalin')}
-  catch{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Teks berhasil disalin')}
+  try{await navigator.clipboard.writeText(txt);toast('Hasil berhasil disalin')}
+  catch{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Hasil berhasil disalin')}
 }
 $('pfChips').innerHTML=PFS.map(p=>`<button type="button" class="chip" data-pf="${p}">${fmt(p)}</button>`).join('');
 $('pfChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$('pf').value=Number(b.dataset.pf).toFixed(2);syncPfChips(parseFloat(b.dataset.pf))});
-$('pf').addEventListener('input',()=>syncPfChips(parseNum($('pf').value)));
-$('btnCalc').addEventListener('click',calc);
-['vIn','iIn','vOut','iOut','pf'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')calc()}));
+$('pf').addEventListener('input',()=>syncPfChips(parseAngka($('pf').value)));
+$('btnHitung').addEventListener('click',hitung);
+['vIn','iIn','vOut','iOut','pf','namaCharger'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')hitung()}));
 $('btnCopy').addEventListener('click',()=>lastRes?copyText(textSummary(lastRes)):toast('Belum ada hasil untuk disalin'));
-$('histWrap').addEventListener('click',e=>{
+function onHistAction(e){
   const s=e.target.closest('[data-show]'),d=e.target.closest('[data-del]');
   if(s)showStruk(memHist[+s.dataset.show]);
-  if(d){const i=+d.dataset.del,r=memHist[i];pendingDel={type:'one',idx:i};$('cTitle').textContent='Hapus Riwayat?';$('cBody').textContent=`Yakin hapus data uji ${r.ts} (${fmt(r.eta,1)}%)?`;openM('mConfirm')}
-});
+  if(d){const i=+d.dataset.del,r=memHist[i];pendingDel={type:'one',idx:i};$('cTitle').textContent='Hapus Riwayat?';$('cBody').textContent=`Yakin hapus data${r.nama?' charger "'+r.nama+'"':''} (${r.ts}, ${fmt(r.eta,1)}%)?`;openM('mConfirm')}
+}
+$('histWrap').addEventListener('click',onHistAction);
+$('histCards').addEventListener('click',onHistAction);
 $('btnDelAll').addEventListener('click',()=>{if(!memHist.length)return;pendingDel={type:'all'};$('cTitle').textContent='Hapus Semua Riwayat?';$('cBody').textContent=`Yakin hapus seluruh ${memHist.length} data riwayat?`;openM('mConfirm')});
 $('cYes').addEventListener('click',()=>{
   if(!pendingDel)return;
   if(pendingDel.type==='all'){memHist=[];toast('Semua riwayat dihapus')}
-  else{memHist.splice(pendingDel.idx,1);toast('Baris riwayat dihapus')}
+  else{memHist.splice(pendingDel.idx,1);toast('Riwayat dihapus')}
   saveHist();renderHist();pendingDel=null;closeM('mConfirm');
 });
-$('sPng').addEventListener('click',async()=>{if(!strukRec)return;dlBlob(await buildCanvasBlob(strukRec),`struk-mfev-${strukRec.id}.png`);toast('PNG diunduh')});
+$('sPng').addEventListener('click',async()=>{if(!strukRec)return;dlBlob(await buildCanvasBlob(strukRec),`struk-mfev-${strukRec.id}.png`);toast('PNG 720px diunduh')});
 $('sShare').addEventListener('click',async()=>{
   if(!strukRec)return;const blob=await buildCanvasBlob(strukRec),txt=textSummary(strukRec),file=new File([blob],`struk-mfev-${strukRec.id}.png`,{type:'image/png'});
   try{
     if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Struk Efisiensi Charger - MF. EV',text:txt});return}
     if(navigator.share){await navigator.share({title:'Struk Efisiensi Charger - MF. EV',text:txt});return}
   }catch(e){if(e&&e.name==='AbortError')return}
-  await copyText(txt);dlBlob(blob,`struk-mfev-${strukRec.id}.png`);toast('Share tak didukung: teks disalin & PNG diunduh');
+  await copyText(txt);dlBlob(blob,`struk-mfev-${strukRec.id}.png`);toast('Teks disalin & PNG diunduh');
 });
 $('sPrint').addEventListener('click',()=>window.print());
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeM(b.dataset.close)));
@@ -315,15 +360,13 @@ $('btnReload').addEventListener('click',()=>{
   $('btnReload').classList.add('spin');clearInputs();resetView();loadHist();renderHist();toast('Memuat ulang...');
   setTimeout(()=>{try{window.location.reload()}catch{$('btnReload').classList.remove('spin')}},350);
 });
-function syncBrandLogo(){
-  const img=$('brandLogo'),fb=$('brandFallback');if(!img||!fb)return;
-  const showImg=()=>{img.classList.add('loaded');fb.classList.add('hide')};
-  const showFb=()=>{img.classList.remove('loaded');fb.classList.remove('hide')};
-  img.addEventListener('load',showImg);
-  img.addEventListener('error',showFb);
-  if(img.complete){img.naturalWidth>0?showImg():showFb()}
+function syncLogo(){
+  const img=$('logoImg'),fb=$('logoFb');if(!img||!fb)return;
+  const ok=()=>{img.classList.add('loaded');fb.classList.add('hide')},no=()=>{img.classList.remove('loaded');fb.classList.remove('hide')};
+  img.addEventListener('load',ok);img.addEventListener('error',no);
+  if(img.complete){img.naturalWidth>0?ok():no()}
 }
-function init(){syncBrandLogo();clearInputs();resetView();loadHist();renderHist()}
+function init(){syncLogo();clearInputs();resetView();loadHist();renderHist()}
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 window.addEventListener('pageshow',()=>clearInputs());
 </script>
