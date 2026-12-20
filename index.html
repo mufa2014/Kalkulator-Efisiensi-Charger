@@ -12,6 +12,13 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;pa
 header h1{font-size:1.1rem;font-weight:700;letter-spacing:-.01em}
 header h1 span{color:var(--red)}
 header p{font-size:.78rem;color:var(--mut)}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo-wrap{width:46px;height:46px;border-radius:11px;border:1px solid #4c1d28;background:rgba(143,29,44,.12);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative}
+.logo-wrap img{width:100%;height:100%;object-fit:contain;display:none}
+.logo-wrap img.loaded{display:block}
+.logo-fallback{font-size:.95rem;font-weight:800;letter-spacing:.03em;color:#fca5a5;line-height:1;user-select:none}
+.logo-fallback.hide{display:none}
+@media(max-width:480px){.logo-wrap{width:40px;height:40px;border-radius:9px}.logo-fallback{font-size:.82rem}}
 .btn{cursor:pointer;border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:10px;padding:9px 13px;font-size:.86rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s;position:relative;z-index:2;pointer-events:auto}
 .btn:hover{border-color:var(--red);background:#251821}
 .btn:active{transform:scale(.97)}
@@ -50,7 +57,6 @@ input:focus{border-color:var(--red);box-shadow:0 0 0 2px rgba(225,29,72,.2)}
 .mcb{background:#121218;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:.76rem;display:flex;justify-content:space-between;align-items:center;gap:4px}
 .mcb.ok{border-color:#065f46}.mcb.warn{border-color:#92400e}.mcb.bad{border-color:#991b1b}
 .mcb span{font-weight:700}
-.steps{margin-top:10px;background:#101016;border:1px solid var(--line);border-radius:10px;padding:10px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;color:#d1d5db;white-space:pre-line;line-height:1.55}
 .tbl-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.8rem;min-width:540px}
 th,td{padding:8px 7px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
@@ -82,9 +88,15 @@ footer b{color:var(--red)}
 </head>
 <body>
 <header>
-  <div>
-    <h1>Kalkulator Efisiensi <span>Charger EV</span></h1>
-    <p>Analisis daya AC–DC &amp; beban MCB rumah</p>
+  <div class="brand">
+    <div class="logo-wrap">
+      <img id="brandLogo" src="logo-mfev.png" alt="Logo MF. EV" />
+      <span id="brandFallback" class="logo-fallback" aria-hidden="true">MF</span>
+    </div>
+    <div>
+      <h1>Kalkulator Efisiensi <span>Charger</span></h1>
+      <p>Uji Daya AC–DC Motor Listrik</p>
+    </div>
   </div>
   <button type="button" class="btn btn-sm" id="btnReload" title="Muat ulang halaman">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
@@ -128,7 +140,6 @@ footer b{color:var(--red)}
     </div>
   </div>
   <div class="mcb-grid" id="mcbGrid"></div>
-  <div class="steps" id="steps">Masukkan data lalu tekan "Hitung Efisiensi".</div>
 </section>
 
 <section class="card">
@@ -182,11 +193,23 @@ function closeM(id){$(id).classList.remove('open');$(id).setAttribute('aria-hidd
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function syncPfChips(val){document.querySelectorAll('#pfChips .chip').forEach(b=>b.classList.toggle('active',Math.abs(parseFloat(b.dataset.pf)-val)<0.001))}
 function statusOf(eta){
-  if(eta>100)return{txt:'Cek Data (>100%)',cls:'bad',col:'#ef4444'};
-  if(eta>=88)return{txt:'Sangat Efisien',cls:'ok',col:'#10b981'};
-  if(eta>=80)return{txt:'Normal / Baik',cls:'ok',col:'#22c55e'};
-  if(eta>=70)return{txt:'Cukup / Hangat',cls:'warn',col:'#f59e0b'};
-  return{txt:'Rendah / Boros',cls:'bad',col:'#ef4444'};
+  if(eta>100)return{txt:'Cek Input (>100%)',cls:'bad',col:'#ef4444'};
+  if(eta>=92)return{txt:'Sangat Efisien',cls:'ok',col:'#10b981'};
+  if(eta>=85)return{txt:'Efisien',cls:'ok',col:'#22c55e'};
+  if(eta>=75)return{txt:'Cukup',cls:'warn',col:'#f59e0b'};
+  return{txt:'Kurang Efisien',cls:'bad',col:'#ef4444'};
+}
+function getMcbMinimal(iIn){
+  if(iIn<=2)return'2A (450 VA)';
+  if(iIn<=4)return'4A (900 VA)';
+  if(iIn<=6)return'6A (1.300 VA)';
+  if(iIn<=10)return'10A (2.200 VA)';
+  if(iIn<=16)return'16A (3.500 VA)';
+  if(iIn<=20)return'20A (4.400 VA)';
+  if(iIn<=25)return'25A (5.500 VA)';
+  if(iIn<=35)return'35A (7.700 VA)';
+  if(iIn<=50)return'50A (11.000 VA)';
+  return'> 50A';
 }
 function mcbStatus(iIn,amp){const pct=iIn/amp*100;return pct>100?{txt:'TRIP',cls:'bad'}:pct>=80?{txt:'MEPET',cls:'warn'}:{txt:'AMAN',cls:'ok'}}
 function renderMcb(iIn){
@@ -199,7 +222,6 @@ function resetView(){
   $('gArc').style.strokeDashoffset=ARC;$('gArc').style.stroke='var(--red)';
   $('gVal').textContent='—';$('gStatus').className='badge';$('gStatus').textContent='Belum dihitung';
   ['kSin','kPin','kPout','kLoss'].forEach(id=>$(id).textContent='—');
-  $('steps').textContent='Masukkan data lalu tekan "Hitung Efisiensi".';
   renderMcb(null);lastRes=null;
 }
 function renderRes(r){
@@ -210,8 +232,6 @@ function renderRes(r){
   $('kSin').textContent=fmt(r.sIn)+' VA';$('kPin').textContent=fmt(r.pIn)+' W';
   $('kPout').textContent=fmt(r.pOut)+' W';$('kLoss').textContent=fmt(r.loss)+' W';
   renderMcb(r.iIn);
-  const note=r.eta>100?'\n! Catatan: P out > P in tidak mungkin secara fisika. Cek akurasi bacaan atau nilai PF.':'';
-  $('steps').textContent=`1) S in  = V in × I in = ${fmt(r.vIn)} × ${fmt(r.iIn)} = ${fmt(r.sIn)} VA\n2) P in  = S in × PF   = ${fmt(r.sIn)} × ${fmt(r.pf)} = ${fmt(r.pIn)} W\n3) P out = V out × I out = ${fmt(r.vOut)} × ${fmt(r.iOut)} = ${fmt(r.pOut)} W\n4) Loss  = P in - P out  = ${fmt(r.pIn)} - ${fmt(r.pOut)} = ${fmt(r.loss)} W\n5) η     = (P out / P in) × 100% = ${fmt(r.eta)}%${note}`;
 }
 function calc(){
   const vIn=parseNum($('vIn').value),iIn=parseNum($('iIn').value),vOut=parseNum($('vOut').value),iOut=parseNum($('iOut').value),pf=parseNum($('pf').value);
@@ -230,7 +250,7 @@ function renderHist(){
   memHist.map((r,i)=>`<tr><td>${esc(r.ts)}</td><td>${fmt(r.vIn,1)}V / ${fmt(r.iIn)}A</td><td>${fmt(r.vOut,1)}V / ${fmt(r.iOut)}A</td><td>${fmt(r.pf)}</td><td>${fmt(r.pIn,0)}W / ${fmt(r.pOut,0)}W</td><td><b>${fmt(r.eta,1)}%</b></td><td class="acts"><button type="button" class="btn btn-sm" data-show="${i}">Tampilkan Hasil</button><button type="button" class="btn btn-sm btn-dng" data-del="${i}">Hapus</button></td></tr>`).join('')+`</tbody></table>`;
 }
 function receiptLines(r){
-  return[['Tanggal',r.ts],['Teg. Input',fmt(r.vIn)+' V'],['Arus Input',fmt(r.iIn)+' A'],['Teg. Set',fmt(r.vOut)+' V'],['Arus Set',fmt(r.iOut)+' A'],['Faktor Daya',fmt(r.pf)],['Daya Semu',fmt(r.sIn)+' VA'],['Daya Aktif',fmt(r.pIn)+' W'],['Daya Output',fmt(r.pOut)+' W'],['Rugi Daya',fmt(r.loss)+' W'],['Efisiensi',fmt(r.eta)+'%'],['Status',statusOf(r.eta).txt],['MCB 10A',mcbStatus(r.iIn,10).txt]];
+  return[['Tanggal',r.ts],['Teg. Input',fmt(r.vIn)+' V'],['Arus Input',fmt(r.iIn)+' A'],['Teg. Set',fmt(r.vOut)+' V'],['Arus Set',fmt(r.iOut)+' A'],['Faktor Daya',fmt(r.pf)],['Daya Semu',fmt(r.sIn)+' VA'],['Daya Aktif',fmt(r.pIn)+' W'],['Daya Output',fmt(r.pOut)+' W'],['Rugi Daya',fmt(r.loss)+' W'],['Efisiensi',fmt(r.eta)+'%'],['Status',statusOf(r.eta).txt],['MCB Minimal',getMcbMinimal(r.iIn)]];
 }
 function showStruk(r){
   strukRec=r;
@@ -295,7 +315,15 @@ $('btnReload').addEventListener('click',()=>{
   $('btnReload').classList.add('spin');clearInputs();resetView();loadHist();renderHist();toast('Memuat ulang...');
   setTimeout(()=>{try{window.location.reload()}catch{$('btnReload').classList.remove('spin')}},350);
 });
-function init(){clearInputs();resetView();loadHist();renderHist()}
+function syncBrandLogo(){
+  const img=$('brandLogo'),fb=$('brandFallback');if(!img||!fb)return;
+  const showImg=()=>{img.classList.add('loaded');fb.classList.add('hide')};
+  const showFb=()=>{img.classList.remove('loaded');fb.classList.remove('hide')};
+  img.addEventListener('load',showImg);
+  img.addEventListener('error',showFb);
+  if(img.complete){img.naturalWidth>0?showImg():showFb()}
+}
+function init(){syncBrandLogo();clearInputs();resetView();loadHist();renderHist()}
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 window.addEventListener('pageshow',()=>clearInputs());
 </script>
