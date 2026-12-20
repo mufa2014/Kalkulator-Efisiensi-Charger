@@ -1,0 +1,1777 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Efisiensi Charger Motor Listrik</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & RESET
+       Palet Dark Mode Elegan: Charcoal (#0b0b0e, #141419, #1b1b22)
+       Aksen Merah / Maroon (#b91c1c, #dc2626, #7f1d1d)
+       Border Tipis (#2e1f23)
+    ===================================================================== */
+    :root {
+      --bg-body: #0b0b0e;
+      --bg-card: #141419;
+      --bg-input: #1b1b22;
+      --bg-elevated: #1e1e26;
+      --border: #2e1f23;
+      --border-subtle: #25252e;
+      --border-focus: #dc2626;
+
+      --accent: #dc2626;
+      --accent-dark: #b91c1c;
+      --accent-deep: #7f1d1d;
+      --accent-glow: rgba(220, 38, 38, 0.18);
+
+      --text-primary: #f4f4f6;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+
+      /* Semantic Status Colors */
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.12);
+      --emerald-border: rgba(16, 185, 129, 0.35);
+
+      --teal: #14b8a6;
+      --teal-bg: rgba(20, 184, 166, 0.12);
+      --teal-border: rgba(20, 184, 166, 0.35);
+
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.35);
+
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --red-border: rgba(239, 68, 68, 0.4);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-body);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -15%, rgba(185, 28, 28, 0.18), transparent),
+        radial-gradient(ellipse 50% 35% at 95% 100%, rgba(127, 29, 29, 0.10), transparent);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 16px 12px 48px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* =====================================================================
+       HEADER
+    ===================================================================== */
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-top: 8px;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fca5a5;
+      background: rgba(127, 29, 29, 0.35);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .header-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .header h1 {
+      font-size: clamp(1.45rem, 4.2vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .header h1 span {
+      background: linear-gradient(135deg, #f87171, #dc2626);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header p {
+      font-size: clamp(0.85rem, 2vw, 0.95rem);
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* =====================================================================
+       MAIN GRID LAYOUT (MOBILE-FIRST)
+    ===================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 860px) {
+      .main-grid {
+        grid-template-columns: 1.05fr 1fr;
+        align-items: start;
+        gap: 20px;
+      }
+    }
+
+    /* =====================================================================
+       CARDS
+    ===================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 16px;
+      }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-title svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* =====================================================================
+       INPUTS & FORM CONTROLS
+    ===================================================================== */
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 480px) {
+      .input-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .field label .badge-type {
+      font-size: 0.65rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-ac {
+      color: #fca5a5;
+      background: rgba(185, 28, 28, 0.25);
+      border: 1px solid rgba(185, 28, 28, 0.4);
+    }
+
+    .badge-dc {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrapper input[type="number"],
+    .input-wrapper input[type="text"] {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 12px 48px 12px 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+      -moz-appearance: textfield;
+    }
+
+    .input-wrapper input[type="text"] {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding-right: 14px;
+    }
+
+    .input-wrapper input::-webkit-outer-spin-button,
+    .input-wrapper input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .input-wrapper input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+      background: #202029;
+    }
+
+    .input-wrapper input.is-invalid {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+    }
+
+    .unit {
+      position: absolute;
+      right: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .error-hint {
+      font-size: 0.72rem;
+      color: #f87171;
+      min-height: 0;
+      display: none;
+    }
+
+    .error-hint.show {
+      display: block;
+    }
+
+    /* =====================================================================
+       POWER FACTOR PANEL
+    ===================================================================== */
+    .pf-panel {
+      margin-top: 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .pf-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pf-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .pf-input-mini {
+      width: 78px !important;
+      padding: 6px 10px !important;
+      font-size: 0.92rem !important;
+      text-align: center;
+      border-radius: var(--radius-sm) !important;
+      background: var(--bg-body);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      outline: none;
+    }
+
+    .pf-input-mini:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-glow);
+    }
+
+    input[type="range"].pf-slider {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #2b2b36;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      margin: 6px 0 12px;
+      cursor: pointer;
+    }
+
+    input[type="range"].pf-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #fff;
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.6);
+      cursor: pointer;
+    }
+
+    input[type="range"].pf-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #fff;
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.6);
+      cursor: pointer;
+    }
+
+    .preset-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .preset-group {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .preset-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      padding: 7px 6px;
+      font-size: 0.72rem;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .preset-btn strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent-dark);
+      color: var(--text-primary);
+    }
+
+    .preset-btn.active {
+      background: rgba(185, 28, 28, 0.25);
+      border-color: var(--accent);
+      color: #fecaca;
+    }
+
+    .preset-btn.active strong {
+      color: #fff;
+    }
+
+    .pf-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      border-top: 1px dashed var(--border-subtle);
+      padding-top: 8px;
+    }
+
+    /* =====================================================================
+       BUTTONS
+    ===================================================================== */
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+      min-height: 44px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(220, 38, 38, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #ef4444, var(--accent));
+      box-shadow: 0 6px 20px rgba(220, 38, 38, 0.42);
+    }
+
+    .btn-secondary {
+      background: var(--bg-input);
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border);
+      color: var(--text-primary);
+      background: #23232d;
+    }
+
+    .btn-danger-outline {
+      background: transparent;
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      padding: 7px 12px;
+      min-height: 36px;
+      font-size: 0.78rem;
+    }
+
+    .btn-danger-outline:hover {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: var(--red);
+    }
+
+    .action-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* =====================================================================
+       RESULTS & GAUGE
+    ===================================================================== */
+    .gauge-box {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 0 4px;
+    }
+
+    .gauge-svg {
+      width: 100%;
+      max-width: 290px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .gauge-bg-arc {
+      fill: none;
+      stroke: #24242e;
+      stroke-width: 18;
+      stroke-linecap: round;
+    }
+
+    .gauge-progress-arc {
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 18;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.35s ease;
+    }
+
+    .gauge-center-value {
+      font-family: var(--font-mono);
+      font-size: 2.2rem;
+      font-weight: 800;
+      fill: var(--text-primary);
+      text-anchor: middle;
+    }
+
+    .gauge-center-label {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      fill: var(--text-muted);
+      text-anchor: middle;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .va-compare {
+      display: none;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .va-compare.show {
+      display: inline-block;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      text-align: center;
+    }
+
+    .status-emerald { color: #6ee7b7; background: var(--emerald-bg); border-color: var(--emerald-border); }
+    .status-teal    { color: #5eead4; background: var(--teal-bg);    border-color: var(--teal-border); }
+    .status-amber   { color: #fcd34d; background: var(--amber-bg);   border-color: var(--amber-border); }
+    .status-red     { color: #fca5a5; background: var(--red-bg);     border-color: var(--red-border); }
+
+    .status-alert {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      line-height: 1.48;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+    }
+
+    .status-alert.alert-danger {
+      background: rgba(185, 28, 28, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .status-alert.alert-warn {
+      background: rgba(245, 158, 11, 0.08);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+    }
+
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .metric-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+    }
+
+    .metric-card.full-span {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .metric-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .metric-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-top: 2px;
+    }
+
+    /* MCB Badge */
+    .mcb-box {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      font-size: 0.76rem;
+    }
+
+    .mcb-label {
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mcb-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-primary);
+    }
+
+    /* =====================================================================
+       STEPS & TECHNICAL NOTES
+    ===================================================================== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .step-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .step-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #fca5a5;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .step-formula {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .step-calc {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .tech-notes {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(20, 20, 25, 0.9);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .tech-notes strong {
+      color: var(--text-primary);
+    }
+
+    .tech-notes ol {
+      padding-left: 18px;
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* =====================================================================
+       HISTORY TABLE
+    ===================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.8rem;
+    }
+
+    thead {
+      background: var(--bg-elevated);
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      vertical-align: middle;
+    }
+
+    td.td-label {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      color: var(--text-primary);
+      max-width: 180px;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .pill-eff {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.76rem;
+      border: 1px solid transparent;
+    }
+
+    .btn-del-row {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-del-row:hover {
+      border-color: var(--red);
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .empty-history {
+      text-align: center;
+      padding: 26px 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       TOAST NOTIFICATION
+    ===================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1f1f28;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 9999;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-badge">
+        <span class="dot"></span>
+        Utilitas Kelistrikan EV
+      </div>
+      <h1>Kalkulator Efisiensi <span>Charger Motor Listrik</span></h1>
+      <p>Hitung efisiensi daya AC ke DC, daya semu (VA), daya aktif (Watt), rugi panas, serta koreksi faktor daya (PF) secara akurat.</p>
+    </header>
+
+    <!-- MAIN 2-COLUMN GRID -->
+    <div class="main-grid">
+      <!-- PANEL INPUT -->
+      <section class="card" aria-label="Input Pengukuran">
+        <div class="card-header">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+            Data Input Pengukuran
+          </div>
+          <span class="card-tag">Real-time</span>
+        </div>
+
+        <div class="input-grid">
+          <div class="field">
+            <label for="vIn">
+              Tegangan Input
+              <span class="badge-type badge-ac">AC</span>
+            </label>
+            <div class="input-wrapper">
+              <input id="vIn" type="number" step="any" min="0" inputmode="decimal" value="243" placeholder="cth: 220" />
+              <span class="unit">V</span>
+            </div>
+            <span class="error-hint" id="err-vIn">Masukkan angka &gt; 0</span>
+          </div>
+
+          <div class="field">
+            <label for="iIn">
+              Arus Input
+              <span class="badge-type badge-ac">AC</span>
+            </label>
+            <div class="input-wrapper">
+              <input id="iIn" type="number" step="any" min="0" inputmode="decimal" value="8.64" placeholder="cth: 8.64" />
+              <span class="unit">A</span>
+            </div>
+            <span class="error-hint" id="err-iIn">Masukkan angka &gt; 0</span>
+          </div>
+
+          <div class="field">
+            <label for="vSet">
+              Tegangan Set Charger
+              <span class="badge-type badge-dc">DC</span>
+            </label>
+            <div class="input-wrapper">
+              <input id="vSet" type="number" step="any" min="0" inputmode="decimal" value="84" placeholder="cth: 84" />
+              <span class="unit">V</span>
+            </div>
+            <span class="error-hint" id="err-vSet">Masukkan angka &gt; 0</span>
+          </div>
+
+          <div class="field">
+            <label for="iSet">
+              Arus Set Charger
+              <span class="badge-type badge-dc">DC</span>
+            </label>
+            <div class="input-wrapper">
+              <input id="iSet" type="number" step="any" min="0" inputmode="decimal" value="15" placeholder="cth: 15" />
+              <span class="unit">A</span>
+            </div>
+            <span class="error-hint" id="err-iSet">Masukkan angka &gt; 0</span>
+          </div>
+        </div>
+
+        <!-- PANEL FAKTOR DAYA (PF) -->
+        <div class="pf-panel">
+          <div class="pf-top">
+            <label for="pfNumber" class="pf-title">Faktor Daya / Power Factor (PF / cos &phi;)</label>
+            <input id="pfNumber" class="pf-input-mini" type="number" min="0.10" max="1.00" step="0.01" inputmode="decimal" value="1.00" />
+          </div>
+          <input id="pfSlider" class="pf-slider" type="range" min="0.10" max="1.00" step="0.01" value="1.00" aria-label="Slider Faktor Daya" />
+
+          <div class="preset-group" role="group" aria-label="Preset Faktor Daya">
+            <button type="button" class="preset-btn active" data-pf="1.00">
+              <strong>1.00</strong>Tanpa Koreksi (VA)
+            </button>
+            <button type="button" class="preset-btn" data-pf="0.98">
+              <strong>0.98</strong>PFC Aktif / Server
+            </button>
+            <button type="button" class="preset-btn" data-pf="0.90">
+              <strong>0.90</strong>PFC Standar
+            </button>
+            <button type="button" class="preset-btn" data-pf="0.65">
+              <strong>0.65</strong>Non-PFC Biasa
+            </button>
+          </div>
+
+          <p class="pf-note">
+            Jika hanya membaca <strong>V</strong> dan <strong>A</strong> tanpa nilai PF (bukan Wattmeter), nilai V&times;I adalah <strong>Daya Semu (VA)</strong>. Biarkan <strong>1.00</strong> untuk melihat efisiensi mentah, atau sesuaikan PF sesuai tipe charger.
+          </p>
+        </div>
+
+        <!-- LABEL OPSIONAL -->
+        <div class="field" style="margin-top: 14px;">
+          <label for="chargerLabel">
+            Label Pengukuran / Nama Charger
+            <span style="font-size: 0.7rem; color: var(--text-muted); font-weight: 500;">Opsional</span>
+          </label>
+          <div class="input-wrapper">
+            <input id="chargerLabel" type="text" placeholder="cth: Huawei Set 15A" maxlength="60" />
+          </div>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnHitung">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2"/>
+              <line x1="8" y1="6" x2="16" y2="6"/>
+              <line x1="16" y1="14" x2="16" y2="18"/>
+              <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/>
+            </svg>
+            Hitung Efisiensi
+          </button>
+          <button type="button" class="btn btn-secondary" id="btnReset">
+            Reset
+          </button>
+        </div>
+      </section>
+
+      <!-- PANEL HASIL -->
+      <section class="card" aria-label="Hasil Perhitungan">
+        <div class="card-header">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20V10M18 20V4M6 20v-4"/>
+            </svg>
+            Hasil Analisis Efisiensi
+          </div>
+          <span class="card-tag" id="pfBadge">PF = 1,00</span>
+        </div>
+
+        <!-- GAUGE SVG -->
+        <div class="gauge-box">
+          <svg class="gauge-svg" viewBox="0 0 260 150" role="img" aria-label="Gauge Efisiensi">
+            <!-- Radius = 100, Half circle length = pi * 100 = 314.16 -->
+            <path class="gauge-bg-arc" d="M 30 130 A 100 100 0 0 1 230 130" />
+            <path id="gaugeArc" class="gauge-progress-arc" d="M 30 130 A 100 100 0 0 1 230 130"
+                  stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+            <text id="gaugeValue" x="130" y="108" class="gauge-center-value">0,00%</text>
+            <text id="gaugeLabel" x="130" y="128" class="gauge-center-label">Efisiensi Riil</text>
+          </svg>
+
+          <div id="vaCompare" class="va-compare">
+            Efisiensi Mentah (VA): <strong id="vaCompareVal">0,00%</strong>
+          </div>
+
+          <div id="statusBadge" class="status-badge status-red">
+            Menunggu Input
+          </div>
+        </div>
+
+        <div id="statusAlert" class="status-alert">
+          Masukkan nilai tegangan dan arus yang valid untuk melihat analisis efisiensi charger.
+        </div>
+
+        <!-- METRICS GRID -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-label">Daya Output DC (P<sub>out</sub>)</span>
+            <div class="metric-value" id="resPout">0,00 W</div>
+            <div class="metric-sub">V<sub>set</sub> &times; I<sub>set</sub></div>
+          </div>
+
+          <div class="metric-card">
+            <span class="metric-label">Daya Semu Input AC (S<sub>in</sub>)</span>
+            <div class="metric-value" id="resSin">0,00 VA</div>
+            <div class="metric-sub">V<sub>in</sub> &times; I<sub>in</sub></div>
+          </div>
+
+          <div class="metric-card">
+            <span class="metric-label">Daya Aktif Input AC (P<sub>in</sub>)</span>
+            <div class="metric-value" id="resPin">0,00 W</div>
+            <div class="metric-sub">S<sub>in</sub> &times; PF</div>
+          </div>
+
+          <div class="metric-card">
+            <span class="metric-label">Rugi Daya / Panas (P<sub>loss</sub>)</span>
+            <div class="metric-value" id="resPloss">0,00 W</div>
+            <div class="metric-sub">P<sub>in</sub> &minus; P<sub>out</sub></div>
+          </div>
+
+          <div class="metric-card full-span" id="reactiveCard" style="display: none;">
+            <div>
+              <span class="metric-label">Daya Reaktif Input AC (Q<sub>in</sub>)</span>
+              <div class="metric-sub">&radic;(max(0, S<sub>in</sub>&sup2; &minus; P<sub>in</sub>&sup2;))</div>
+            </div>
+            <div class="metric-value" id="resQin">0,00 VAR</div>
+          </div>
+        </div>
+
+        <!-- MCB INDICATOR -->
+        <div class="mcb-box">
+          <div class="mcb-label">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Estimasi MCB Rumah (I<sub>in</sub>):
+          </div>
+          <span class="mcb-pill" id="mcbBadge">MCB 10A</span>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="action-bar">
+          <button type="button" class="btn btn-secondary" id="btnCopy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Salin Hasil
+          </button>
+          <button type="button" class="btn btn-primary" id="btnSave">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+              <polyline points="17 21 17 13 7 13 7 21"/>
+              <polyline points="7 3 7 8 15 8"/>
+            </svg>
+            Simpan ke Riwayat
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- LANGKAH PERHITUNGAN & RUMUS -->
+    <section class="card" style="margin-bottom: 18px;" aria-label="Langkah Perhitungan dan Rumus">
+      <div class="card-header">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          Langkah Perhitungan &amp; Rumus
+        </div>
+        <span class="card-tag">Dinamis</span>
+      </div>
+
+      <div class="steps-grid" id="stepsGrid">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+
+      <div class="tech-notes">
+        <strong>Catatan Teknis Singkat:</strong>
+        <ol>
+          <li><strong>Daya Semu (VA) vs Daya Aktif (W):</strong> Perkalian V<sub>AC</sub> &times; I<sub>AC</sub> menghasilkan <em>Daya Semu (VA)</em>. Daya nyata yang dikonsumsi meteran adalah <em>Daya Aktif (W) = VA &times; PF</em>. Semakin baik rangkaian PFC pada charger, semakin mendekati 1,00 nilai PF-nya.</li>
+          <li><strong>Fase CC vs CV:</strong> Perhitungan menggunakan <em>Arus Set Charger</em> paling akurat saat charger bekerja di <strong>fase CC (Constant Current)</strong>. Pada fase <strong>CV (Constant Voltage)</strong> arus yang masuk ke baterai akan turun perlahan sehingga efisiensi akan tampak rendah jika tetap memakai nilai arus set.</li>
+          <li><strong>Batas MCB Rumah:</strong> Nilai arus input (I<sub>in</sub>) dibandingkan dengan rating MCB umum (4A, 6A, 10A, 16A) sebagai panduan keamanan jalur stopkontak.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- RIWAYAT & PERBANDINGAN -->
+    <section class="card" aria-label="Riwayat Perbandingan Charger">
+      <div class="card-header">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Riwayat &amp; Perbandingan Charger
+        </div>
+        <button type="button" class="btn btn-danger-outline" id="btnClearAll" style="display: none;">
+          Hapus Semua
+        </button>
+      </div>
+
+      <div id="historyContainer">
+        <div class="empty-history">
+          Belum ada data perbandingan tersimpan. Klik <strong>"Simpan ke Riwayat"</strong> untuk mencatat hasil pengukuran.
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Kalkulator Efisiensi Charger Motor Listrik &bull; Penyimpanan lokal di browser (localStorage) &bull; Siap dipakai offline.
+    </footer>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Berhasil disalin!</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Konstanta & default
+      const STORAGE_KEY = 'ev_charger_eff_history_v1';
+      const GAUGE_ARC_LENGTH = 314.16; // pi * 100
+      const DEFAULTS = {
+        vIn: 243,
+        iIn: 8.64,
+        vSet: 84,
+        iSet: 15,
+        pf: 1.00
+      };
+
+      // Elemen DOM
+      const el = {
+        vIn: document.getElementById('vIn'),
+        iIn: document.getElementById('iIn'),
+        vSet: document.getElementById('vSet'),
+        iSet: document.getElementById('iSet'),
+        pfNumber: document.getElementById('pfNumber'),
+        pfSlider: document.getElementById('pfSlider'),
+        chargerLabel: document.getElementById('chargerLabel'),
+        presetBtns: document.querySelectorAll('.preset-btn'),
+
+        btnHitung: document.getElementById('btnHitung'),
+        btnReset: document.getElementById('btnReset'),
+        btnCopy: document.getElementById('btnCopy'),
+        btnSave: document.getElementById('btnSave'),
+        btnClearAll: document.getElementById('btnClearAll'),
+
+        gaugeArc: document.getElementById('gaugeArc'),
+        gaugeValue: document.getElementById('gaugeValue'),
+        gaugeLabel: document.getElementById('gaugeLabel'),
+        pfBadge: document.getElementById('pfBadge'),
+        vaCompare: document.getElementById('vaCompare'),
+        vaCompareVal: document.getElementById('vaCompareVal'),
+        statusBadge: document.getElementById('statusBadge'),
+        statusAlert: document.getElementById('statusAlert'),
+
+        resPout: document.getElementById('resPout'),
+        resSin: document.getElementById('resSin'),
+        resPin: document.getElementById('resPin'),
+        resPloss: document.getElementById('resPloss'),
+        resQin: document.getElementById('resQin'),
+        reactiveCard: document.getElementById('reactiveCard'),
+        mcbBadge: document.getElementById('mcbBadge'),
+
+        stepsGrid: document.getElementById('stepsGrid'),
+        historyContainer: document.getElementById('historyContainer'),
+        toast: document.getElementById('toast')
+      };
+
+      // State hasil terakhir yang valid
+      let lastResult = null;
+      let toastTimer = null;
+
+      // Formatter angka lokal Indonesia
+      const fmtID = (num, decimals = 2) => {
+        if (!Number.isFinite(num)) return '0,00';
+        return num.toLocaleString('id-ID', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      };
+
+      // Tampilkan toast notification
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toast.classList.remove('show');
+        }, 2400);
+      }
+
+      // Sinkronisasi preset active button
+      function updatePresetActive(pfVal) {
+        el.presetBtns.forEach((btn) => {
+          const bVal = parseFloat(btn.dataset.pf);
+          btn.classList.toggle('active', Math.abs(bVal - pfVal) < 0.005);
+        });
+      }
+
+      // Validasi input numerik > 0
+      function parsePositive(inputEl, errId) {
+        const raw = inputEl.value.trim().replace(',', '.');
+        const val = parseFloat(raw);
+        const errEl = document.getElementById(errId);
+        const isValid = raw !== '' && Number.isFinite(val) && val > 0;
+        inputEl.classList.toggle('is-invalid', !isValid);
+        if (errEl) errEl.classList.toggle('show', !isValid);
+        return isValid ? val : null;
+      }
+
+      // Dapatkan info MCB berdasarkan arus input AC
+      function getMcbInfo(iIn) {
+        if (iIn <= 4) {
+          return { text: 'Aman untuk MCB 4A / 6A / 10A / 16A', color: '#6ee7b7', border: 'rgba(16,185,129,0.4)' };
+        } else if (iIn <= 6) {
+          return { text: 'Aman untuk MCB 6A / 10A / 16A', color: '#5eead4', border: 'rgba(20,184,166,0.4)' };
+        } else if (iIn <= 10) {
+          return { text: 'Aman untuk MCB 10A / 16A (Melebihi 6A)', color: '#fcd34d', border: 'rgba(245,158,11,0.4)' };
+        } else if (iIn <= 16) {
+          return { text: 'Aman untuk MCB 16A (Melebihi 10A)', color: '#fb923c', border: 'rgba(251,146,60,0.4)' };
+        }
+        return { text: 'Melebihi MCB 16A! Gunakan jalur khusus', color: '#fca5a5', border: 'rgba(239,68,68,0.5)' };
+      }
+
+      // Klasifikasi kategori efisiensi
+      function getStatusMeta(etaReal, pf) {
+        if (etaReal > 100) {
+          return {
+            key: 'invalid',
+            badge: 'Tidak Valid Secara Fisika (> 100%)',
+            badgeClass: 'status-red',
+            stroke: '#ef4444',
+            alertClass: 'alert-danger',
+            alertText: '<strong>Peringatan:</strong> Efisiensi melebihi 100% tidak mungkin terjadi secara fisika. Periksa kembali apakah arus input (A AC) terlalu kecil, pembacaan alat ukur keliru, atau nilai PF disetel lebih rendah dari PF asli charger.'
+          };
+        }
+        if (etaReal >= 90) {
+          return {
+            key: 'emerald',
+            badge: 'Sangat Baik (≥ 90%)',
+            badgeClass: 'status-emerald',
+            stroke: '#10b981',
+            alertClass: '',
+            alertText: 'Kinerja konversi charger sangat optimal dengan rugi panas yang minimal. Karakteristik umum charger server-grade / high-efficiency.'
+          };
+        }
+        if (etaReal >= 80) {
+          return {
+            key: 'teal',
+            badge: 'Baik / Normal (80–89,9%)',
+            badgeClass: 'status-teal',
+            stroke: '#14b8a6',
+            alertClass: '',
+            alertText: 'Efisiensi berada pada rentang kerja normal untuk mayoritas charger motor listrik switching yang bekerja di fase CC.'
+          };
+        }
+        if (etaReal >= 70) {
+          return {
+            key: 'amber',
+            badge: 'Cukup / Sedang (70–79,9%)',
+            badgeClass: 'status-amber',
+            stroke: '#f59e0b',
+            alertClass: 'alert-warn',
+            alertText: 'Efisiensi tergolong sedang. Pastikan suhu charger tidak terlalu panas, ventilasi kipas lancar, dan nilai PF sesuai spesifikasi charger.'
+          };
+        }
+        // < 70%
+        const tipPF = pf >= 0.99
+          ? ' Karena PF = 1,00, kemungkinan besar charger bertipe non-PFC (PF riil ~0,60–0,70), arus input bercampur beban rumah lain, atau charger belum berada di fase CC penuh.'
+          : ' Pastikan arus input tidak bercampur beban rumah lain dan charger sedang berada di fase CC (Constant Current) penuh.';
+        return {
+          key: 'red',
+          badge: 'Rendah (< 70%)',
+          badgeClass: 'status-red',
+          stroke: '#ef4444',
+          alertClass: 'alert-danger',
+          alertText: '<strong>Tips Pintar:</strong> Efisiensi terukur rendah.' + tipPF
+        };
+      }
+
+      // Render langkah perhitungan dinamis
+      function renderSteps(r) {
+        const steps = [
+          {
+            name: '1. Daya Output DC',
+            symbol: 'P_out',
+            formula: 'P_out = V_set × I_set',
+            calc: `${fmtID(r.vSet)} V × ${fmtID(r.iSet)} A = ${fmtID(r.pOut)} W`
+          },
+          {
+            name: '2. Daya Semu Input AC',
+            symbol: 'S_in',
+            formula: 'S_in = V_in × I_in',
+            calc: `${fmtID(r.vIn)} V × ${fmtID(r.iIn)} A = ${fmtID(r.sIn)} VA`
+          },
+          {
+            name: '3. Daya Aktif Input AC',
+            symbol: 'P_in',
+            formula: 'P_in = V_in × I_in × PF',
+            calc: `${fmtID(r.sIn)} VA × ${fmtID(r.pf)} = ${fmtID(r.pIn)} W`
+          },
+          {
+            name: '4. Daya Reaktif Input AC',
+            symbol: 'Q_in',
+            formula: 'Q_in = √(max(0, S_in² − P_in²))',
+            calc: `√(max(0, ${fmtID(r.sIn)}² − ${fmtID(r.pIn)}²)) = ${fmtID(r.qIn)} VAR`
+          },
+          {
+            name: '5. Efisiensi Mentah (terhadap VA)',
+            symbol: 'η_va',
+            formula: 'η_va = (P_out / S_in) × 100%',
+            calc: `(${fmtID(r.pOut)} / ${fmtID(r.sIn)}) × 100% = ${fmtID(r.etaVa)}%`
+          },
+          {
+            name: '6. Efisiensi Riil (terhadap Watt)',
+            symbol: 'η_real',
+            formula: 'η_real = (P_out / P_in) × 100%',
+            calc: `(${fmtID(r.pOut)} / ${fmtID(r.pIn)}) × 100% = ${fmtID(r.etaReal)}%`
+          },
+          {
+            name: '7. Rugi Daya / Panas Terbuang',
+            symbol: 'P_loss',
+            formula: 'P_loss = P_in − P_out',
+            calc: `${fmtID(r.pIn)} W − ${fmtID(r.pOut)} W = ${fmtID(r.pLoss)} W`
+          }
+        ];
+
+        el.stepsGrid.innerHTML = steps.map((s) => `
+          <div class="step-item">
+            <div class="step-name">
+              <span>${s.name}</span>
+              <span style="font-family: var(--font-mono); color: var(--text-muted);">${s.symbol}</span>
+            </div>
+            <div class="step-formula">${s.formula}</div>
+            <div class="step-calc">${s.calc}</div>
+          </div>
+        `).join('');
+      }
+
+      // Reset tampilan jika ada input tidak valid
+      function renderInvalidState() {
+        lastResult = null;
+        el.gaugeArc.style.strokeDashoffset = String(GAUGE_ARC_LENGTH);
+        el.gaugeArc.style.stroke = '#3f3f46';
+        el.gaugeValue.textContent = '—';
+        el.vaCompare.classList.remove('show');
+        el.statusBadge.className = 'status-badge status-red';
+        el.statusBadge.textContent = 'Input Belum Lengkap / Tidak Valid';
+        el.statusAlert.className = 'status-alert alert-danger';
+        el.statusAlert.textContent = 'Pastikan semua nilai tegangan dan arus berupa angka lebih besar dari 0.';
+
+        el.resPout.textContent = '— W';
+        el.resSin.textContent = '— VA';
+        el.resPin.textContent = '— W';
+        el.resPloss.textContent = '— W';
+        el.reactiveCard.style.display = 'none';
+        el.mcbBadge.textContent = '—';
+        el.stepsGrid.innerHTML = '<div class="step-item" style="grid-column: 1 / -1; text-align:center; color: var(--text-muted);">Perbaiki input untuk menampilkan langkah perhitungan.</div>';
+      }
+
+      // Fungsi utama perhitungan
+      function calculate() {
+        const vIn = parsePositive(el.vIn, 'err-vIn');
+        const iIn = parsePositive(el.iIn, 'err-iIn');
+        const vSet = parsePositive(el.vSet, 'err-vSet');
+        const iSet = parsePositive(el.iSet, 'err-iSet');
+
+        let pf = parseFloat(String(el.pfNumber.value).replace(',', '.'));
+        if (!Number.isFinite(pf)) pf = 1.0;
+        pf = Math.min(1.0, Math.max(0.1, pf));
+        el.pfSlider.value = pf.toFixed(2);
+        el.pfBadge.textContent = `PF = ${fmtID(pf, 2)}`;
+        updatePresetActive(pf);
+
+        if (vIn === null || iIn === null || vSet === null || iSet === null) {
+          renderInvalidState();
+          return;
+        }
+
+        // Rumus Fisika Kelistrikan
+        const pOut = vSet * iSet;
+        const sIn = vIn * iIn;
+        const pIn = sIn * pf;
+        const qIn = Math.sqrt(Math.max(0, (sIn * sIn) - (pIn * pIn)));
+        const etaVa = sIn > 0 ? (pOut / sIn) * 100 : 0;
+        const etaReal = pIn > 0 ? (pOut / pIn) * 100 : 0;
+        const pLoss = pIn - pOut;
+
+        lastResult = { vIn, iIn, vSet, iSet, pf, pOut, sIn, pIn, qIn, etaVa, etaReal, pLoss };
+
+        // Update Gauge
+        const clampedPct = Math.max(0, Math.min(100, etaReal));
+        const offset = GAUGE_ARC_LENGTH * (1 - clampedPct / 100);
+        const status = getStatusMeta(etaReal, pf);
+
+        el.gaugeArc.style.strokeDashoffset = offset.toFixed(2);
+        el.gaugeArc.style.stroke = status.stroke;
+        el.gaugeValue.textContent = `${fmtID(etaReal)}%`;
+        el.gaugeLabel.textContent = pf < 0.999 ? 'Efisiensi Riil (W)' : 'Efisiensi (VA)';
+
+        if (pf < 0.999) {
+          el.vaCompare.classList.add('show');
+          el.vaCompareVal.textContent = `${fmtID(etaVa)}%`;
+        } else {
+          el.vaCompare.classList.remove('show');
+        }
+
+        el.statusBadge.className = `status-badge ${status.badgeClass}`;
+        el.statusBadge.textContent = status.badge;
+
+        el.statusAlert.className = `status-alert ${status.alertClass}`;
+        el.statusAlert.innerHTML = status.alertText;
+
+        // Update Metrics
+        el.resPout.textContent = `${fmtID(pOut)} W`;
+        el.resSin.textContent = `${fmtID(sIn)} VA`;
+        el.resPin.textContent = `${fmtID(pIn)} W`;
+        el.resPloss.textContent = `${fmtID(pLoss)} W`;
+
+        if (pf < 0.999) {
+          el.reactiveCard.style.display = 'flex';
+          el.resQin.textContent = `${fmtID(qIn)} VAR`;
+        } else {
+          el.reactiveCard.style.display = 'none';
+        }
+
+        // Update MCB Badge
+        const mcb = getMcbInfo(iIn);
+        el.mcbBadge.textContent = mcb.text;
+        el.mcbBadge.style.color = mcb.color;
+        el.mcbBadge.style.borderColor = mcb.border;
+
+        // Update Steps
+        renderSteps(lastResult);
+      }
+
+      // Salin hasil ke clipboard (kompatibel iFrame & browser modern)
+      function copyResult() {
+        if (!lastResult) {
+          showToast('Isi data yang valid terlebih dahulu!');
+          return;
+        }
+        const r = lastResult;
+        const label = el.chargerLabel.value.trim();
+        const status = getStatusMeta(r.etaReal, r.pf);
+        const lines = [
+          '=== HASIL EFISIENSI CHARGER MOTOR LISTRIK ===',
+          ...(label ? [`Charger: ${label}`] : []),
+          `Input AC: ${fmtID(r.vIn)} V | ${fmtID(r.iIn)} A | PF: ${fmtID(r.pf)}`,
+          `Set DC: ${fmtID(r.vSet)} V | ${fmtID(r.iSet)} A`,
+          `Daya Output (DC): ${fmtID(r.pOut)} W`,
+          `Daya Semu Input (AC): ${fmtID(r.sIn)} VA`,
+          `Daya Aktif Input (AC): ${fmtID(r.pIn)} W`,
+          ...(r.pf < 0.999 ? [`Daya Reaktif (AC): ${fmtID(r.qIn)} VAR`] : []),
+          `Rugi Daya / Panas: ${fmtID(r.pLoss)} W`,
+          `Efisiensi Mentah (VA): ${fmtID(r.etaVa)}%`,
+          `Efisiensi Riil (W): ${fmtID(r.etaReal)}%`,
+          `Status: ${status.badge}`
+        ];
+        const text = lines.join('\n');
+
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(textarea);
+
+        if (copied) {
+          showToast('Berhasil disalin!');
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast('Berhasil disalin!'))
+            .catch(() => showToast('Gagal menyalin teks.'));
+        } else {
+          showToast('Gagal menyalin teks.');
+        }
+      }
+
+      // Manajemen Riwayat (localStorage)
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveHistory(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {
+          showToast('Gagal menyimpan ke penyimpanan browser.');
+        }
+      }
+
+      function getEffPillClass(eta) {
+        if (eta > 100 || eta < 70) return 'status-red';
+        if (eta >= 90) return 'status-emerald';
+        if (eta >= 80) return 'status-teal';
+        return 'status-amber';
+      }
+
+      function renderHistory() {
+        const list = loadHistory();
+        el.btnClearAll.style.display = list.length > 0 ? 'inline-flex' : 'none';
+
+        if (list.length === 0) {
+          el.historyContainer.innerHTML = `
+            <div class="empty-history">
+              Belum ada data perbandingan tersimpan. Klik <strong>"Simpan ke Riwayat"</strong> untuk mencatat hasil pengukuran.
+            </div>
+          `;
+          return;
+        }
+
+        const rows = list.map((item) => {
+          const pillCls = getEffPillClass(item.etaReal);
+          return `
+            <tr>
+              <td class="td-label">${escapeHtml(item.label || 'Tanpa Label')}</td>
+              <td>${fmtID(item.vIn, 1)}V / ${fmtID(item.iIn, 2)}A</td>
+              <td>${fmtID(item.vSet, 1)}V / ${fmtID(item.iSet, 1)}A</td>
+              <td>${fmtID(item.pf, 2)}</td>
+              <td>${fmtID(item.pOut, 1)} W</td>
+              <td>${fmtID(item.pIn, 1)} W</td>
+              <td><span class="pill-eff ${pillCls}">${fmtID(item.etaReal)}%</span></td>
+              <td style="text-align:right;">
+                <button type="button" class="btn-del-row" data-id="${item.id}" aria-label="Hapus baris">Hapus</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        el.historyContainer.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Label / Charger</th>
+                  <th>Input AC</th>
+                  <th>Set DC</th>
+                  <th>PF</th>
+                  <th>P<sub>out</sub></th>
+                  <th>P<sub>in</sub></th>
+                  <th>Efisiensi</th>
+                  <th style="text-align:right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+
+        // Bind hapus per baris
+        el.historyContainer.querySelectorAll('.btn-del-row').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            const updated = loadHistory().filter((item) => String(item.id) !== String(id));
+            saveHistory(updated);
+            renderHistory();
+            showToast('Baris dihapus.');
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function addToHistory() {
+        if (!lastResult) {
+          showToast('Data belum valid untuk disimpan.');
+          return;
+        }
+        const list = loadHistory();
+        const label = el.chargerLabel.value.trim() || `Charger #${list.length + 1}`;
+        list.unshift({
+          id: Date.now() + Math.random().toString(16).slice(2, 6),
+          label,
+          ...lastResult
+        });
+        saveHistory(list);
+        renderHistory();
+        showToast('Disimpan ke riwayat perbandingan!');
+      }
+
+      // Event Listeners
+      [el.vIn, el.iIn, el.vSet, el.iSet].forEach((input) => {
+        input.addEventListener('input', calculate);
+      });
+
+      el.pfSlider.addEventListener('input', () => {
+        el.pfNumber.value = parseFloat(el.pfSlider.value).toFixed(2);
+        calculate();
+      });
+
+      el.pfNumber.addEventListener('input', () => {
+        const val = parseFloat(el.pfNumber.value);
+        if (Number.isFinite(val)) {
+          const clamped = Math.min(1.0, Math.max(0.1, val));
+          el.pfSlider.value = clamped.toFixed(2);
+        }
+        calculate();
+      });
+
+      el.pfNumber.addEventListener('blur', () => {
+        let val = parseFloat(el.pfNumber.value);
+        if (!Number.isFinite(val)) val = 1.0;
+        val = Math.min(1.0, Math.max(0.1, val));
+        el.pfNumber.value = val.toFixed(2);
+        calculate();
+      });
+
+      el.presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = parseFloat(btn.dataset.pf).toFixed(2);
+          el.pfNumber.value = val;
+          el.pfSlider.value = val;
+          calculate();
+        });
+      });
+
+      el.btnHitung.addEventListener('click', () => {
+        calculate();
+        if (lastResult) showToast('Perhitungan diperbarui.');
+      });
+
+      el.btnReset.addEventListener('click', () => {
+        el.vIn.value = DEFAULTS.vIn;
+        el.iIn.value = DEFAULTS.iIn;
+        el.vSet.value = DEFAULTS.vSet;
+        el.iSet.value = DEFAULTS.iSet;
+        el.pfNumber.value = DEFAULTS.pf.toFixed(2);
+        el.pfSlider.value = DEFAULTS.pf.toFixed(2);
+        el.chargerLabel.value = '';
+        calculate();
+        showToast('Nilai direset ke default.');
+      });
+
+      el.btnCopy.addEventListener('click', copyResult);
+      el.btnSave.addEventListener('click', addToHistory);
+
+      el.btnClearAll.addEventListener('click', () => {
+        saveHistory([]);
+        renderHistory();
+        showToast('Semua riwayat dihapus.');
+      });
+
+      // Inisialisasi saat halaman siap
+      calculate();
+      renderHistory();
+    })();
+  </script>
+</body>
+</html>
