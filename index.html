@@ -13,8 +13,8 @@
        Border Tipis (#2e1f23)
     ===================================================================== */
     :root {
-      --bg-body: #0b0b0e;
-      --bg-card: #141419;
+      --bg-body: #0b0c10;
+      --bg-card: #14161c;
       --bg-input: #1b1b22;
       --bg-elevated: #1e1e26;
       --border: #2e1f23;
@@ -410,7 +410,7 @@
 
     .preset-group {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       margin-bottom: 10px;
     }
@@ -418,6 +418,12 @@
     @media (min-width: 520px) {
       .preset-group {
         grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (min-width: 860px) {
+      .preset-group {
+        grid-template-columns: repeat(7, 1fr);
       }
     }
 
@@ -700,16 +706,83 @@
     /* MCB Badge */
     .mcb-box {
       margin-top: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      font-size: 0.76rem;
+    }
+
+    .mcb-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      background: var(--bg-elevated);
+      margin-bottom: 8px;
+    }
+
+    .mcb-label {
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .mcb-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    @media (min-width: 480px) {
+      .mcb-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .mcb-item {
+      background: var(--bg-input);
       border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 9px 12px;
-      font-size: 0.76rem;
+      border-radius: 8px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mcb-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .mcb-item-status {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .mcb-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-muted);
+    }
+
+    .status-neutral {
+      color: var(--text-secondary);
+      background: rgba(113, 113, 122, 0.14);
+      border-color: rgba(113, 113, 122, 0.35);
     }
 
     .mcb-label {
@@ -952,110 +1025,107 @@
           <span class="card-tag">Real-time</span>
         </div>
 
-        <div class="input-grid">
-          <div class="field">
-            <label for="vIn">
-              Tegangan Input
-              <span class="badge-type badge-ac">AC</span>
+        <form id="calcForm" autocomplete="off" novalidate>
+          <div class="input-grid">
+            <div class="field">
+              <label for="vIn">
+                Tegangan Input Tampil
+                <span class="badge-type badge-ac">AC</span>
+              </label>
+              <div class="input-wrapper">
+                <input id="vIn" name="vIn" type="number" step="any" min="0" inputmode="decimal" autocomplete="off" value="" placeholder="Masukkan tegangan (V)" />
+                <span class="unit">V</span>
+              </div>
+              <span class="error-hint" id="err-vIn">Masukkan angka &gt; 0</span>
+            </div>
+
+            <div class="field">
+              <label for="iIn">
+                Arus Input Tampil
+                <span class="badge-type badge-ac">AC</span>
+              </label>
+              <div class="input-wrapper">
+                <input id="iIn" name="iIn" type="number" step="any" min="0" inputmode="decimal" autocomplete="off" value="" placeholder="Masukkan arus (A)" />
+                <span class="unit">A</span>
+              </div>
+              <span class="error-hint" id="err-iIn">Masukkan angka &gt; 0</span>
+            </div>
+
+            <div class="field">
+              <label for="vSet">
+                Tegangan Set Charger
+                <span class="badge-type badge-dc">DC</span>
+              </label>
+              <div class="input-wrapper">
+                <input id="vSet" name="vSet" type="number" step="any" min="0" inputmode="decimal" autocomplete="off" value="" placeholder="Contoh: 84" />
+                <span class="unit">V</span>
+              </div>
+              <span class="error-hint" id="err-vSet">Masukkan angka &gt; 0</span>
+            </div>
+
+            <div class="field">
+              <label for="iSet">
+                Arus Set Charger
+                <span class="badge-type badge-dc">DC</span>
+              </label>
+              <div class="input-wrapper">
+                <input id="iSet" name="iSet" type="number" step="any" min="0" inputmode="decimal" autocomplete="off" value="" placeholder="Contoh: 15" />
+                <span class="unit">A</span>
+              </div>
+              <span class="error-hint" id="err-iSet">Masukkan angka &gt; 0</span>
+            </div>
+          </div>
+
+          <!-- PANEL FAKTOR DAYA (PF) -->
+          <div class="pf-panel">
+            <div class="pf-top">
+              <label for="pfNumber" class="pf-title">Faktor Daya / Power Factor (PF / cos &phi;)</label>
+              <input id="pfNumber" name="pfNumber" class="pf-input-mini" type="number" min="0.10" max="1.00" step="0.01" inputmode="decimal" autocomplete="off" value="1.00" />
+            </div>
+            <input id="pfSlider" class="pf-slider" type="range" min="0.10" max="1.00" step="0.01" value="1.00" aria-label="Slider Faktor Daya" />
+
+            <div class="preset-group" role="group" aria-label="Preset Faktor Daya">
+              <button type="button" class="preset-btn active" data-pf="1.00"><strong>1.00</strong>VA</button>
+              <button type="button" class="preset-btn" data-pf="0.98"><strong>0.98</strong>PFC+</button>
+              <button type="button" class="preset-btn" data-pf="0.95"><strong>0.95</strong>PFC</button>
+              <button type="button" class="preset-btn" data-pf="0.90"><strong>0.90</strong>Std</button>
+              <button type="button" class="preset-btn" data-pf="0.85"><strong>0.85</strong>Mid</button>
+              <button type="button" class="preset-btn" data-pf="0.70"><strong>0.70</strong>Low</button>
+              <button type="button" class="preset-btn" data-pf="0.60"><strong>0.60</strong>Non</button>
+            </div>
+
+            <p class="pf-note">
+              Perkalian <strong>V &times; I</strong> adalah <strong>Daya Semu (VA)</strong>. <strong>Daya Nyata (Watt) = VA &times; PF</strong>. Biarkan <strong>1.00</strong> jika tidak mengetahui nilai PF.
+            </p>
+          </div>
+
+          <!-- LABEL OPSIONAL -->
+          <div class="field" style="margin-top: 14px;">
+            <label for="chargerLabel">
+              Label Pengukuran / Nama Charger
+              <span style="font-size: 0.7rem; color: var(--text-muted); font-weight: 500;">Opsional</span>
             </label>
             <div class="input-wrapper">
-              <input id="vIn" type="number" step="any" min="0" inputmode="decimal" value="243" placeholder="cth: 220" />
-              <span class="unit">V</span>
+              <input id="chargerLabel" name="chargerLabel" type="text" autocomplete="off" placeholder="cth: Huawei Set 15A" maxlength="60" value="" />
             </div>
-            <span class="error-hint" id="err-vIn">Masukkan angka &gt; 0</span>
           </div>
 
-          <div class="field">
-            <label for="iIn">
-              Arus Input
-              <span class="badge-type badge-ac">AC</span>
-            </label>
-            <div class="input-wrapper">
-              <input id="iIn" type="number" step="any" min="0" inputmode="decimal" value="8.64" placeholder="cth: 8.64" />
-              <span class="unit">A</span>
-            </div>
-            <span class="error-hint" id="err-iIn">Masukkan angka &gt; 0</span>
-          </div>
-
-          <div class="field">
-            <label for="vSet">
-              Tegangan Set Charger
-              <span class="badge-type badge-dc">DC</span>
-            </label>
-            <div class="input-wrapper">
-              <input id="vSet" type="number" step="any" min="0" inputmode="decimal" value="84" placeholder="cth: 84" />
-              <span class="unit">V</span>
-            </div>
-            <span class="error-hint" id="err-vSet">Masukkan angka &gt; 0</span>
-          </div>
-
-          <div class="field">
-            <label for="iSet">
-              Arus Set Charger
-              <span class="badge-type badge-dc">DC</span>
-            </label>
-            <div class="input-wrapper">
-              <input id="iSet" type="number" step="any" min="0" inputmode="decimal" value="15" placeholder="cth: 15" />
-              <span class="unit">A</span>
-            </div>
-            <span class="error-hint" id="err-iSet">Masukkan angka &gt; 0</span>
-          </div>
-        </div>
-
-        <!-- PANEL FAKTOR DAYA (PF) -->
-        <div class="pf-panel">
-          <div class="pf-top">
-            <label for="pfNumber" class="pf-title">Faktor Daya / Power Factor (PF / cos &phi;)</label>
-            <input id="pfNumber" class="pf-input-mini" type="number" min="0.10" max="1.00" step="0.01" inputmode="decimal" value="1.00" />
-          </div>
-          <input id="pfSlider" class="pf-slider" type="range" min="0.10" max="1.00" step="0.01" value="1.00" aria-label="Slider Faktor Daya" />
-
-          <div class="preset-group" role="group" aria-label="Preset Faktor Daya">
-            <button type="button" class="preset-btn active" data-pf="1.00">
-              <strong>1.00</strong>Tanpa Koreksi (VA)
+          <!-- BUTTONS -->
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btnHitung">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="2"/>
+                <line x1="8" y1="6" x2="16" y2="6"/>
+                <line x1="16" y1="14" x2="16" y2="18"/>
+                <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/>
+              </svg>
+              Hitung
             </button>
-            <button type="button" class="preset-btn" data-pf="0.98">
-              <strong>0.98</strong>PFC Aktif / Server
-            </button>
-            <button type="button" class="preset-btn" data-pf="0.90">
-              <strong>0.90</strong>PFC Standar
-            </button>
-            <button type="button" class="preset-btn" data-pf="0.65">
-              <strong>0.65</strong>Non-PFC Biasa
+            <button type="button" class="btn btn-secondary" id="btnReset">
+              Reset / Kosongkan
             </button>
           </div>
-
-          <p class="pf-note">
-            Jika hanya membaca <strong>V</strong> dan <strong>A</strong> tanpa nilai PF (bukan Wattmeter), nilai V&times;I adalah <strong>Daya Semu (VA)</strong>. Biarkan <strong>1.00</strong> untuk melihat efisiensi mentah, atau sesuaikan PF sesuai tipe charger.
-          </p>
-        </div>
-
-        <!-- LABEL OPSIONAL -->
-        <div class="field" style="margin-top: 14px;">
-          <label for="chargerLabel">
-            Label Pengukuran / Nama Charger
-            <span style="font-size: 0.7rem; color: var(--text-muted); font-weight: 500;">Opsional</span>
-          </label>
-          <div class="input-wrapper">
-            <input id="chargerLabel" type="text" placeholder="cth: Huawei Set 15A" maxlength="60" />
-          </div>
-        </div>
-
-        <!-- BUTTONS -->
-        <div class="btn-row">
-          <button type="button" class="btn btn-primary" id="btnHitung">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="2" width="16" height="20" rx="2"/>
-              <line x1="8" y1="6" x2="16" y2="6"/>
-              <line x1="16" y1="14" x2="16" y2="18"/>
-              <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/>
-            </svg>
-            Hitung Efisiensi
-          </button>
-          <button type="button" class="btn btn-secondary" id="btnReset">
-            Reset
-          </button>
-        </div>
+        </form>
       </section>
 
       <!-- PANEL HASIL -->
@@ -1076,14 +1146,72 @@
             <!-- Radius = 100, Half circle length = pi * 100 = 314.16 -->
             <path class="gauge-bg-arc" d="M 30 130 A 100 100 0 0 1 230 130" />
             <path id="gaugeArc" class="gauge-progress-arc" d="M 30 130 A 100 100 0 0 1 230 130"
-                  stroke-dasharray="314.16" stroke-dashoffset="314.16" />
-            <text id="gaugeValue" x="130" y="108" class="gauge-center-value">0,00%</text>
-            <text id="gaugeLabel" x="130" y="128" class="gauge-center-label">Efisiensi Riil</text>
+                  stroke-dasharray="314.16" stroke-dashoffset="314.16" style="stroke: #3f3f46;" />
+            <text id="gaugeValue" x="130" y="108" class="gauge-center-value">—</text>
+            <text id="gaugeLabel" x="130" y="128" class="gauge-center-label">Efisiensi</text>
           </svg>
 
           <div id="vaCompare" class="va-compare">
-            Efisiensi Mentah (VA): <strong id="vaCompareVal">0,00%</strong>
+            Efisiensi Semu (VA): <strong id="vaCompareVal">—</strong>
           </div>
+
+          <div id="statusBadge" class="status-badge status-neutral">
+            Isi ke-4 kolom input untuk menghitung
+          </div>
+        </div>
+
+        <div id="statusAlert" class="status-alert">
+          Isi ke-4 kolom input pengukuran (Tegangan Input Tampil, Arus Input Tampil, Tegangan Set Charger, dan Arus Set Charger) untuk melihat analisis efisiensi.
+        </div>
+
+        <!-- METRICS GRID -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-label">Daya Output DC (P<sub>out</sub>)</span>
+            <div class="metric-value" id="resPout">—</div>
+            <div class="metric-sub">V<sub>set</sub> &times; I<sub>set</sub></div>
+          </div>
+
+          <div class="metric-card">
+            <span class="metric-label">Daya Input Semu AC (S<sub>in</sub>)</span>
+            <div class="metric-value" id="resSin">—</div>
+            <div class="metric-sub">V<sub>in</sub> &times; I<sub>in</sub></div>
+          </div>
+
+          <div class="metric-card">
+            <span class="metric-label">Daya Input Nyata AC (P<sub>in</sub>)</span>
+            <div class="metric-value" id="resPin">—</div>
+            <div class="metric-sub">S<sub>in</sub> &times; PF</div>
+          </div>
+
+          <div class="metric-card">
+            <span class="metric-label">Rugi Daya / Panas (P<sub>loss</sub>)</span>
+            <div class="metric-value" id="resPloss">—</div>
+            <div class="metric-sub">P<sub>in</sub> &minus; P<sub>out</sub></div>
+          </div>
+
+          <div class="metric-card full-span" id="reactiveCard" style="display: none;">
+            <div>
+              <span class="metric-label">Daya Reaktif Input AC (Q<sub>in</sub>)</span>
+              <div class="metric-sub">&radic;(max(0, S<sub>in</sub>&sup2; &minus; P<sub>in</sub>&sup2;))</div>
+            </div>
+            <div class="metric-value" id="resQin">—</div>
+          </div>
+        </div>
+
+        <!-- MCB INDICATOR -->
+        <div class="mcb-box">
+          <div class="mcb-header">
+            <div class="mcb-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              Estimasi Beban MCB PLN Rumah:
+            </div>
+            <span class="mcb-pill" id="mcbBadge">Menunggu Input</span>
+          </div>
+          <div class="mcb-grid" id="mcbGrid"></div>
+        </div>
 
           <div id="statusBadge" class="status-badge status-red">
             Menunggu Input
@@ -1225,16 +1353,18 @@
       // Konstanta & default
       const STORAGE_KEY = 'ev_charger_eff_history_v1';
       const GAUGE_ARC_LENGTH = 314.16; // pi * 100
-      const DEFAULTS = {
-        vIn: 243,
-        iIn: 8.64,
-        vSet: 84,
-        iSet: 15,
-        pf: 1.00
-      };
+      const MCB_TIERS = [
+        { amp: 2, va: 450 },
+        { amp: 4, va: 900 },
+        { amp: 6, va: 1300 },
+        { amp: 10, va: 2200 },
+        { amp: 16, va: 3500 },
+        { amp: 20, va: 4400 }
+      ];
 
       // Elemen DOM
       const el = {
+        form: document.getElementById('calcForm'),
         vIn: document.getElementById('vIn'),
         iIn: document.getElementById('iIn'),
         vSet: document.getElementById('vSet'),
@@ -1266,33 +1396,97 @@
         resQin: document.getElementById('resQin'),
         reactiveCard: document.getElementById('reactiveCard'),
         mcbBadge: document.getElementById('mcbBadge'),
+        mcbGrid: document.getElementById('mcbGrid'),
 
         stepsGrid: document.getElementById('stepsGrid'),
         historyContainer: document.getElementById('historyContainer'),
         toast: document.getElementById('toast')
       };
+      // Validasi input numerik > 0 (hanya tampilkan error jika user sudah mengetik sesuatu yang salah)
+      function parsePositive(inputEl, errId, forceShowError = false) {
+        const raw = inputEl.value.trim().replace(',', '.');
+        const errEl = document.getElementById(errId);
+        if (raw === '') {
+          inputEl.classList.toggle('is-invalid', forceShowError);
+          if (errEl) errEl.classList.toggle('show', forceShowError);
+          return null;
+        }
+        const val = parseFloat(raw);
+        const isValid = Number.isFinite(val) && val > 0;
+        inputEl.classList.toggle('is-invalid', !isValid);
+        if (errEl) errEl.classList.toggle('show', !isValid);
+        return isValid ? val : null;
+      }
 
-      // State hasil terakhir yang valid
-      let lastResult = null;
-      let toastTimer = null;
-
-      // Formatter angka lokal Indonesia
-      const fmtID = (num, decimals = 2) => {
-        if (!Number.isFinite(num)) return '0,00';
-        return num.toLocaleString('id-ID', {
-          minimumFractionDigits: decimals,
-          maximumFractionDigits: decimals
+      // Kosongkan ke-4 kolom input data (dipanggil saat load, pageshow, dan reset)
+      function clearInputFields() {
+        el.vIn.value = '';
+        el.iIn.value = '';
+        el.vSet.value = '';
+        el.iSet.value = '';
+        el.chargerLabel.value = '';
+        el.pfNumber.value = '1.00';
+        el.pfSlider.value = '1.00';
+        ['vIn', 'iIn', 'vSet', 'iSet'].forEach((id) => {
+          el[id].classList.remove('is-invalid');
+          const errEl = document.getElementById(`err-${id}`);
+          if (errEl) errEl.classList.remove('show');
         });
-      };
+      }
 
-      // Tampilkan toast notification
-      function showToast(msg) {
-        el.toast.textContent = msg;
-        el.toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          el.toast.classList.remove('show');
-        }, 2400);
+      // Render grid estimasi beban MCB PLN Rumah
+      function renderMcbGrid(iIn, sIn) {
+        if (iIn === null || sIn === null) {
+          el.mcbBadge.textContent = 'Menunggu Input';
+          el.mcbBadge.style.color = 'var(--text-muted)';
+          el.mcbBadge.style.borderColor = 'var(--border-subtle)';
+          el.mcbGrid.innerHTML = MCB_TIERS.map((t) => `
+            <div class="mcb-item">
+              <div class="mcb-item-top">
+                <span>${t.amp}A</span>
+                <span style="color:var(--text-muted);">${t.va}VA</span>
+              </div>
+              <div class="mcb-item-status">—</div>
+            </div>
+          `).join('');
+          return;
+        }
+
+        const recommended = MCB_TIERS.find((t) => iIn <= t.amp * 0.9 && sIn <= t.va * 0.9);
+        if (recommended) {
+          el.mcbBadge.textContent = `Min. MCB ${recommended.amp}A (${recommended.va}VA)`;
+          el.mcbBadge.style.color = '#6ee7b7';
+          el.mcbBadge.style.borderColor = 'rgba(16,185,129,0.4)';
+        } else {
+          el.mcbBadge.textContent = 'Melebihi 20A (4400VA)!';
+          el.mcbBadge.style.color = '#fca5a5';
+          el.mcbBadge.style.borderColor = 'rgba(239,68,68,0.5)';
+        }
+
+        el.mcbGrid.innerHTML = MCB_TIERS.map((t) => {
+          const loadPct = Math.max((iIn / t.amp) * 100, (sIn / t.va) * 100);
+          let statusText = 'Aman';
+          let color = '#6ee7b7';
+          let border = 'rgba(16,185,129,0.35)';
+          if (loadPct > 100) {
+            statusText = 'Risiko Trip';
+            color = '#fca5a5';
+            border = 'rgba(239,68,68,0.45)';
+          } else if (loadPct >= 80) {
+            statusText = 'Hampir Penuh';
+            color = '#fcd34d';
+            border = 'rgba(245,158,11,0.4)';
+          }
+          return `
+            <div class="mcb-item" style="border-color: ${border};">
+              <div class="mcb-item-top">
+                <span>${t.amp}A</span>
+                <span style="color:var(--text-muted);">${t.va}VA</span>
+              </div>
+              <div class="mcb-item-status" style="color: ${color};">${statusText} (${Math.round(loadPct)}%)</div>
+            </div>
+          `;
+        }).join('');
       }
 
       // Sinkronisasi preset active button
@@ -1363,7 +1557,7 @@
         if (etaReal >= 70) {
           return {
             key: 'amber',
-            badge: 'Cukup / Sedang (70–79,9%)',
+            badge: 'Cukup (70–79,9%)',
             badgeClass: 'status-amber',
             stroke: '#f59e0b',
             alertClass: 'alert-warn',
@@ -1376,7 +1570,7 @@
           : ' Pastikan arus input tidak bercampur beban rumah lain dan charger sedang berada di fase CC (Constant Current) penuh.';
         return {
           key: 'red',
-          badge: 'Rendah (< 70%)',
+          badge: 'Kurang / Rugi Besar (< 70%)',
           badgeClass: 'status-red',
           stroke: '#ef4444',
           alertClass: 'alert-danger',
@@ -1437,39 +1631,34 @@
               <span>${s.name}</span>
               <span style="font-family: var(--font-mono); color: var(--text-muted);">${s.symbol}</span>
             </div>
-            <div class="step-formula">${s.formula}</div>
-            <div class="step-calc">${s.calc}</div>
-          </div>
-        `).join('');
-      }
-
-      // Reset tampilan jika ada input tidak valid
-      function renderInvalidState() {
+      // Tampilan awal kosong (Empty State) yang rapi
+      function renderEmptyState(message = 'Isi ke-4 kolom input untuk menghitung') {
         lastResult = null;
         el.gaugeArc.style.strokeDashoffset = String(GAUGE_ARC_LENGTH);
         el.gaugeArc.style.stroke = '#3f3f46';
         el.gaugeValue.textContent = '—';
+        el.gaugeLabel.textContent = 'Efisiensi';
         el.vaCompare.classList.remove('show');
-        el.statusBadge.className = 'status-badge status-red';
-        el.statusBadge.textContent = 'Input Belum Lengkap / Tidak Valid';
-        el.statusAlert.className = 'status-alert alert-danger';
-        el.statusAlert.textContent = 'Pastikan semua nilai tegangan dan arus berupa angka lebih besar dari 0.';
+        el.statusBadge.className = 'status-badge status-neutral';
+        el.statusBadge.textContent = message;
+        el.statusAlert.className = 'status-alert';
+        el.statusAlert.textContent = 'Isi ke-4 kolom input pengukuran (Tegangan Input Tampil, Arus Input Tampil, Tegangan Set Charger, dan Arus Set Charger) untuk melihat analisis efisiensi.';
 
-        el.resPout.textContent = '— W';
-        el.resSin.textContent = '— VA';
-        el.resPin.textContent = '— W';
-        el.resPloss.textContent = '— W';
+        el.resPout.textContent = '—';
+        el.resSin.textContent = '—';
+        el.resPin.textContent = '—';
+        el.resPloss.textContent = '—';
         el.reactiveCard.style.display = 'none';
-        el.mcbBadge.textContent = '—';
-        el.stepsGrid.innerHTML = '<div class="step-item" style="grid-column: 1 / -1; text-align:center; color: var(--text-muted);">Perbaiki input untuk menampilkan langkah perhitungan.</div>';
+        renderMcbGrid(null, null);
+        el.stepsGrid.innerHTML = '<div class="step-item" style="grid-column: 1 / -1; text-align:center; color: var(--text-muted);">Langkah perhitungan akan muncul otomatis setelah ke-4 kolom input terisi lengkap.</div>';
       }
 
       // Fungsi utama perhitungan
-      function calculate() {
-        const vIn = parsePositive(el.vIn, 'err-vIn');
-        const iIn = parsePositive(el.iIn, 'err-iIn');
-        const vSet = parsePositive(el.vSet, 'err-vSet');
-        const iSet = parsePositive(el.iSet, 'err-iSet');
+      function calculate(forceShowError = false) {
+        const vIn = parsePositive(el.vIn, 'err-vIn', forceShowError);
+        const iIn = parsePositive(el.iIn, 'err-iIn', forceShowError);
+        const vSet = parsePositive(el.vSet, 'err-vSet', forceShowError);
+        const iSet = parsePositive(el.iSet, 'err-iSet', forceShowError);
 
         let pf = parseFloat(String(el.pfNumber.value).replace(',', '.'));
         if (!Number.isFinite(pf)) pf = 1.0;
@@ -1479,7 +1668,12 @@
         updatePresetActive(pf);
 
         if (vIn === null || iIn === null || vSet === null || iSet === null) {
-          renderInvalidState();
+          const allEmpty = [el.vIn, el.iIn, el.vSet, el.iSet].every((i) => i.value.trim() === '');
+          renderEmptyState(
+            allEmpty && !forceShowError
+              ? 'Isi ke-4 kolom input untuk menghitung'
+              : 'Isi ke-4 kolom input dengan angka > 0'
+          );
           return;
         }
 
@@ -1533,8 +1727,8 @@
         // Update MCB Badge
         const mcb = getMcbInfo(iIn);
         el.mcbBadge.textContent = mcb.text;
-        el.mcbBadge.style.color = mcb.color;
-        el.mcbBadge.style.borderColor = mcb.border;
+        // Update MCB Grid
+        renderMcbGrid(iIn, sIn);
 
         // Update Steps
         renderSteps(lastResult);
@@ -1543,7 +1737,7 @@
       // Salin hasil ke clipboard (kompatibel iFrame & browser modern)
       function copyResult() {
         if (!lastResult) {
-          showToast('Isi data yang valid terlebih dahulu!');
+          showToast('Isi ke-4 kolom input terlebih dahulu!');
           return;
         }
         const r = lastResult;
@@ -1556,10 +1750,10 @@
           `Set DC: ${fmtID(r.vSet)} V | ${fmtID(r.iSet)} A`,
           `Daya Output (DC): ${fmtID(r.pOut)} W`,
           `Daya Semu Input (AC): ${fmtID(r.sIn)} VA`,
-          `Daya Aktif Input (AC): ${fmtID(r.pIn)} W`,
+          `Daya Nyata Input (AC): ${fmtID(r.pIn)} W`,
           ...(r.pf < 0.999 ? [`Daya Reaktif (AC): ${fmtID(r.qIn)} VAR`] : []),
           `Rugi Daya / Panas: ${fmtID(r.pLoss)} W`,
-          `Efisiensi Mentah (VA): ${fmtID(r.etaVa)}%`,
+          `Efisiensi Semu (VA): ${fmtID(r.etaVa)}%`,
           `Efisiensi Riil (W): ${fmtID(r.etaReal)}%`,
           `Status: ${status.badge}`
         ];
@@ -1743,20 +1937,14 @@
       });
 
       el.btnHitung.addEventListener('click', () => {
-        calculate();
+        calculate(true);
         if (lastResult) showToast('Perhitungan diperbarui.');
       });
 
       el.btnReset.addEventListener('click', () => {
-        el.vIn.value = DEFAULTS.vIn;
-        el.iIn.value = DEFAULTS.iIn;
-        el.vSet.value = DEFAULTS.vSet;
-        el.iSet.value = DEFAULTS.iSet;
-        el.pfNumber.value = DEFAULTS.pf.toFixed(2);
-        el.pfSlider.value = DEFAULTS.pf.toFixed(2);
-        el.chargerLabel.value = '';
-        calculate();
-        showToast('Nilai direset ke default.');
+        clearInputFields();
+        calculate(false);
+        showToast('Kolom input dikosongkan.');
       });
 
       el.btnCopy.addEventListener('click', copyResult);
@@ -1768,9 +1956,20 @@
         showToast('Semua riwayat dihapus.');
       });
 
-      // Inisialisasi saat halaman siap
-      calculate();
-      renderHistory();
+      // Pastikan input selalu kosong saat halaman pertama kali dibuka maupun di-refresh (termasuk bfcache)
+      function initCleanPage() {
+        clearInputFields();
+        calculate(false);
+        renderHistory();
+      }
+
+      document.addEventListener('DOMContentLoaded', initCleanPage);
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted || performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+          clearInputFields();
+          calculate(false);
+        }
+      });
     })();
   </script>
 </body>
